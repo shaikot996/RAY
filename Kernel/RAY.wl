@@ -268,9 +268,12 @@ RAYUpdateStandalone::usage = "RAYUpdateStandalone[] is a compatibility alias for
 RAYDynamicGeometry::usage="RAYDynamicGeometry[n,t,L,A,{alpha1,alpha2,alpha3}] gives raw-time abstract curvature for exp(2A) times Bianchi I plus arbitrary internal metric. Optional final pair of string labels.";
 RAYExpandDynamic::usage="RAYExpandDynamic[expr] replaces K and its derivatives by derivatives of the internal metric.";
 RAYDynamicReport::usage="RAYDynamicReport[model] displays dynamic curvature blocks.";
+RAYNotation::usage="RAYNotation[] explains the dynamic raw metric symbols.";
+RAYPaper::usage="RAYPaper[] typesets raw metric equations. RAYPaper[key] or RAYPaper[model,key] selects one.";
+RAYPaperKeys::usage="RAYPaperKeys[] lists supported metric and curvature keys.";
 Begin["`Private`"];
 
-$RAYVersion = "1.5.0";
+$RAYVersion = "1.6.0";
 RAYVersion := $RAYVersion;
 
 $rayMetrics = <||>;
@@ -1507,6 +1510,7 @@ $rayHelpRows=Join[$rayHelpRows,{
 
 Get[FileNameJoin[{DirectoryName[$InputFileName],"RAYDoublyTwisted.wl"}]];
 Get[FileNameJoin[{DirectoryName[$InputFileName],"RAYDynamic.wl"}]];
+Get[FileNameJoin[{DirectoryName[$InputFileName],"RAYPaper.wl"}]];
 End[];
 
 EndPackage[];

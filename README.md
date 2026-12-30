@@ -10,20 +10,38 @@ Get[FileNameJoin[{$HomeDirectory,"Downloads","RAY.wl"}]];
 RAYVersion
 ~~~
 
-Expected version **1.5.0**. This file runs on its own.
+Expected version **1.6.0**. This file runs on its own.
 [Permanent installation and updates](QUICKSTART.md) · [Release assets](https://github.com/shaikot996/RAY/releases)
+
+## Notebook equations
+
+~~~mathematica
+RAYNotation[]
+RAYPaper["MetricTT"]
+RAYPaper["RicciTK"]
+RAYPaper["RicciKL"]
+RAYPaperKeys[]
+RAYPaper[]
+~~~
+
+The startup notice summarizes the raw coordinate conventions. The default
+display uses $g_{tt}=-\Omega^2 e^{\sigma}$ and $g_{ii}=\Omega^2 e^{\alpha_i}$
+with no sum. Derivatives use raw time $t$. No Einstein-frame rescaling is
+performed. The full report uses notebook typesetting and does not create a file.
+[Notebook example](Examples/RAY_Paper.wl)
 
 ## Dynamic internal geometry
 
 ~~~mathematica
 m = RAYDynamicGeometry[n,t,ell[t],A[t,y],{a1[t],a2[t],a3[t]}];
+RAYPaper[m,"RicciTK"]
 m["RicciTK"]
 RAYExpandDynamic[m["RicciKL"]]
 ~~~
 
 Use raw coordinate time, log warp A, lapse ell and spatial metric exponents a1, a2, a3.
 The internal metric can evolve in both volume and shape.
-[Notation, assumptions and tests](DYNAMIC.md) · [Example](Examples/RAY_Dynamic.wl) · [Release notes](RELEASE_NOTES_v1.5.0.md)
+[Notation, assumptions and tests](DYNAMIC.md) · [Example](Examples/RAY_Dynamic.wl) · [Release notes](RELEASE_NOTES_v1.6.0.md)
 
 **RAY** is a Wolfram Language toolkit for explicit-component tensor geometry, general relativity, Raychaudhuri kinematics and dimension-independent curvature of time-warped product geometries.
 
@@ -860,7 +878,7 @@ RAY is released under the **MIT License**. See [`LICENSE`](LICENSE).
 
 ## Project status
 
-**Version:** 1.5.0  
+**Version:** 1.6.0  
 **Status:** under active development  
 **Language:** Wolfram Language  
 **Primary focus:** explicit-component tensor geometry, general relativity, and Raychaudhuri kinematics
