@@ -265,9 +265,12 @@ RAYFrameNorm::usage = "RAYFrameNorm[frame,phi] denotes g^ij partial_i phi partia
 RAYUpdate::usage = "RAYUpdate[] installs the latest self-contained RAY.wl with SHA256 verification."; 
 RAYUpdateStandalone::usage = "RAYUpdateStandalone[] is a compatibility alias for RAYUpdate[].";
 
+RAYDynamicGeometry::usage="RAYDynamicGeometry[n,t,L,A,{alpha1,alpha2,alpha3}] gives raw-time abstract curvature for exp(2A) times Bianchi I plus arbitrary internal metric. Optional final pair of string labels.";
+RAYExpandDynamic::usage="RAYExpandDynamic[expr] replaces K and its derivatives by derivatives of the internal metric.";
+RAYDynamicReport::usage="RAYDynamicReport[model] displays dynamic curvature blocks.";
 Begin["`Private`"];
 
-$RAYVersion = "1.4.0";
+$RAYVersion = "1.5.0";
 RAYVersion := $RAYVersion;
 
 $rayMetrics = <||>;
@@ -1502,6 +1505,8 @@ $rayHelpRows=Join[$rayHelpRows,{
   {"RAYSolveWizard[eqs,fields,domain]","Interactive notebook dialog for numeric workflow."}
 }];
 
+Get[FileNameJoin[{DirectoryName[$InputFileName],"RAYDoublyTwisted.wl"}]];
+Get[FileNameJoin[{DirectoryName[$InputFileName],"RAYDynamic.wl"}]];
 End[];
 
 EndPackage[];

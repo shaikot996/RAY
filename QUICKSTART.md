@@ -1,6 +1,6 @@
 # RAY: one-file installation
 
-Download: https://github.com/shaikot996/RAY/releases/latest/download/RAY.wl
+[Download RAY.wl from main](https://github.com/shaikot996/RAY/raw/main/RAY.wl) · [Versioned releases](https://github.com/shaikot996/RAY/releases)
 
 RAY.wl is the complete Wolfram Language package. No compilation or additional modules required.
 

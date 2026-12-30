@@ -41,9 +41,9 @@ rayPrettyGeometryLabel[name_String] := Switch[name,
 
 rayPrettyTensorBase[name_String] := Module[{geometry,type},
  geometry=Which[
-  StringStartsQ[name,"External"],"External",
-  StringStartsQ[name,"Internal"],"Internal",
-  StringStartsQ[name,"Fiber"],"Fiber",
+  StringMatchQ[name,"External"~~___],"External",
+  StringMatchQ[name,"Internal"~~___],"Internal",
+  StringMatchQ[name,"Fiber"~~___],"Fiber",
   True,None];
  If[geometry===None,
   Return[StyleBox[rayPrettyTensorName[name],FontSlant->"Italic"]]];
