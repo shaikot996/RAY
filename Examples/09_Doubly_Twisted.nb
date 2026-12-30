@@ -1,0 +1,53 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+
+Notebook[{
+Cell[CellGroupData[{
+Cell["Two warps with unrestricted dependence", "Title"],
+
+Cell["Allow both A and B to depend on both coordinate sets. Keep each reference metric on its own factor.", "Text"]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Load RAY", "Section"],
+
+Cell["Start a fresh kernel. Evaluate each input with Shift+Enter in order. The source file and version appear below.", "Text"],
+
+Cell[BoxData["dir = NotebookDirectory[];\npaths = {FileNameJoin[{dir, \"..\", \"RAY.wl\"}],\n  FileNameJoin[{dir, \"RAY.wl\"}],\n  FileNameJoin[{$UserBaseDirectory, \"Applications\", \"RAY.wl\"}]};\nfound = Select[paths, FileExistsQ];\nsource = If[found === {}, FindFile[\"RAY`\"], First[found]];\nIf[!StringQ[source], Print[\"RAY.wl missing. See QUICKSTART.md.\"]; Abort[]];\nIf[!MemberQ[$Packages, \"RAY`\"], Get[source], Print[\"Using the running kernel. Restart to change files.\"]; source = \"already loaded\"];\nPrint[\"Source: \", source];"], "Input"],
+
+Cell[BoxData["If[RAYVersion =!= \"1.7.0\", Print[\"Examples written for 1.7.0. Check the loaded file before continuing.\"]];\nRAYVersion"], "Input"]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Mixed curvature", "Section"],
+
+Cell[BoxData["full = RAYDoubleWarpedGeometry[d,n,A,B];"], "Input"],
+
+Cell[BoxData["full[\"RicciMixed\"] // RAYPretty"], "Input"],
+
+Cell["Both mixed second derivatives enter. The products of first derivatives have coefficient d+n-2.", "Text"],
+
+Cell[BoxData["expected = -(d-1) RAYMixedPartial[\"\:03bc\",\"m\",A]-(n-1) RAYMixedPartial[\"\:03bc\",\"m\",B]+(d+n-2) RAYFramePartial[\"Hat\",\"\:03bc\",B] RAYFramePartial[\"Tilde\",\"m\",A];"], "Input"],
+
+Cell[BoxData["Expand[full[\"RicciMixed\"]-expected]"], "Input"],
+
+Cell[BoxData["RAYFrameInner[\"Hat\",A,B]"], "Input"],
+
+Cell[BoxData["RAYDoubleWarpedReport[full]"], "Input"]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Independent component comparison", "Section"],
+
+Cell["Choose polynomial warps in 2+2 dimensions. The two reference metrics are nonconstant. This is the slowest component calculation in the series. Expect True and a list containing only zeros.", "Text"],
+
+Cell[BoxData["example = RAYDoubleWarpedGeometry[2,2,t y+x z,t z+x y];"], "Input"],
+
+Cell[BoxData["check = RAYDoubleWarpedToComponents[example,\"Curved2plus2\",{t,x},{y,z},DiagonalMatrix[{-1,1+t^2}],DiagonalMatrix[{1,1+y^2}],\"Verify\"->True,\"Simplification\"->\"Simplify\"];"], "Input"],
+
+Cell[BoxData["check[\"Metric\"] // MatrixForm"], "Input"],
+
+Cell[BoxData["{check[\"Verified\"],DeleteDuplicates[Flatten[Values[check[\"Residuals\"]]]]}"], "Input"]
+}, Open]]
+}, WindowTitle -> "RAY - Two warps with unrestricted dependence", StyleDefinitions -> "Default.nb"]

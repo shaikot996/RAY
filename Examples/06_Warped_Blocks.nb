@@ -1,0 +1,67 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+
+Notebook[{
+Cell[CellGroupData[{
+Cell["Warped blocks in symbolic dimensions", "Title"],
+
+Cell["Distinguish a metric multiplier from a logarithmic scale factor and compare the symbolic result against an explicit curved spacetime.", "Text"]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Load RAY", "Section"],
+
+Cell["Start a fresh kernel. Evaluate each input with Shift+Enter in order. The source file and version appear below.", "Text"],
+
+Cell[BoxData["dir = NotebookDirectory[];\npaths = {FileNameJoin[{dir, \"..\", \"RAY.wl\"}],\n  FileNameJoin[{dir, \"RAY.wl\"}],\n  FileNameJoin[{$UserBaseDirectory, \"Applications\", \"RAY.wl\"}]};\nfound = Select[paths, FileExistsQ];\nsource = If[found === {}, FindFile[\"RAY`\"], First[found]];\nIf[!StringQ[source], Print[\"RAY.wl missing. See QUICKSTART.md.\"]; Abort[]];\nIf[!MemberQ[$Packages, \"RAY`\"], Get[source], Print[\"Using the running kernel. Restart to change files.\"]; source = \"already loaded\"];\nPrint[\"Source: \", source];"], "Input"],
+
+Cell[BoxData["If[RAYVersion =!= \"1.7.0\", Print[\"Examples written for 1.7.0. Check the loaded file before continuing.\"]];\nRAYVersion"], "Input"]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["One spatial direction", "Section"],
+
+Cell["RAYWarpedMetric takes the entire multiplier. Here the scale factor is exp(t). The Ricci scalar is 2.", "Text"],
+
+Cell[BoxData["RAYWarpedMetric[\"Expanding\",{{{t},{{-1}},1},{{x},{{1}},Exp[2 t]}}];"], "Input"],
+
+Cell[BoxData["RAYRaw[\"RicciScalar\"]"], "Input"],
+
+Cell[BoxData["RAYReadableTensor[RAYRaw[\"Ricci\",\"dd\"],\"Ricci\",\"dd\"]"], "Input"],
+
+Cell[BoxData["RAYRicciScalar[] // RAW"], "Input"]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Symbolic dimensions", "Section"],
+
+Cell["The external dimension d includes time. Pass logarithms here. The three-block example adds a third independent scale factor.", "Text"],
+
+Cell[BoxData["model = RAYGeneralWarpedMetric[d,n,a[t],b[t],\"Time\"->t,\"InternalGeometry\"->\"Flat\"];"], "Input"],
+
+Cell[BoxData["model[\"RicciScalar\"] // RAYReadable"], "Input"],
+
+Cell[BoxData["RAYWarpedReport[model]"], "Input"],
+
+Cell[BoxData["eqs = RAYWarpedFieldEquations[model];\nKeys[eqs]"], "Input"],
+
+Cell[BoxData["multi = RAYWarpedBlocks[{{\"x\",1,a[t],\"Flat\"},{\"y\",2,b[t],\"Flat\"},{\"z\",n,c[t],\"General\"}},\"Time\"->t];"], "Input"],
+
+Cell[BoxData["multi[\"RicciScalar\"] // RAYPretty"], "Input"],
+
+Cell[BoxData["RAYIntrinsicScalar[\"z\"]"], "Input"]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Return to a finite array", "Section"],
+
+Cell["Take one expanding and one static spatial direction. The extra flat line contributes no curvature. Expect two zeros.", "Text"],
+
+Cell[BoxData["small = RAYGeneralWarpedMetric[2,1,t,0,\"Time\"->t,\"InternalGeometry\"->\"Flat\"];"], "Input"],
+
+Cell[BoxData["RAYWarpedToComponents[small,\"Bridge\",{{{x},{{1}}},{{y},{{1}}}}];"], "Input"],
+
+Cell[BoxData["Simplify[{RAYRaw[\"RicciScalar\"]-2,RAYRaw[\"RicciScalar\"]-small[\"RicciScalar\"]}]"], "Input"]
+}, Open]]
+}, WindowTitle -> "RAY - Warped blocks in symbolic dimensions", StyleDefinitions -> "Default.nb"]

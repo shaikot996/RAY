@@ -6,7 +6,7 @@ Notebook[{
 Cell[CellGroupData[{
 Cell["Warped Bianchi I geometry", "Title"],
 
-Cell["A worked example in RAY 1.6", "Subtitle"],
+Cell["A worked example in RAY 1.7", "Subtitle"],
 
 Cell["Open this notebook in Mathematica. Start a fresh kernel and evaluate the cells in order with Shift+Enter. Keep RAY.wl beside the notebook, or use the copy in the repository root.", "Text"]
 }, Open]],
@@ -14,9 +14,9 @@ Cell["Open this notebook in Mathematica. Start a fresh kernel and evaluate the c
 Cell[CellGroupData[{
 Cell["Load RAY", "Section"],
 
-Cell[BoxData["dir = NotebookDirectory[];\nfiles = {\"RAY.wl\", \"RAY-v1.6.0.wl\", \"../RAY.wl\"};\npaths = FileNameJoin[{dir, #}] & /@ files;\nlocal = Select[paths, FileExistsQ];\nIf[local === {}, Needs[\"RAY`\"], Get[First[local]]];"], "Input"],
+Cell[BoxData["dir = NotebookDirectory[];\npaths = {FileNameJoin[{dir, \"..\", \"RAY.wl\"}],\n  FileNameJoin[{dir, \"RAY.wl\"}],\n  FileNameJoin[{$UserBaseDirectory, \"Applications\", \"RAY.wl\"}]};\nfound = Select[paths, FileExistsQ];\nsource = If[found === {}, FindFile[\"RAY`\"], First[found]];\nIf[!StringQ[source], Print[\"RAY.wl missing. See QUICKSTART.md.\"]; Abort[]];\nIf[!MemberQ[$Packages, \"RAY`\"], Get[source], Print[\"Using the running kernel. Restart to change files.\"]; source = \"already loaded\"];\nPrint[\"Source: \", source];"], "Input"],
 
-Cell[BoxData["RAYVersion"], "Input"],
+Cell[BoxData["If[RAYVersion =!= \"1.7.0\", Print[\"Examples written for 1.7.0. Check the loaded file before continuing.\"]];\nRAYVersion"], "Input"],
 
 Cell[BoxData["RAYNotation[]"], "Input"]
 }, Open]],
@@ -42,7 +42,7 @@ Cell[BoxData["m = RAYDynamicGeometry[n, t, lapse, warp, alpha];"], "Input"],
 
 Cell[BoxData["{m[\"Dimension\"], m[\"MetricTT\"], m[\"MetricII\"], m[\"MetricKL\"]}"], "Input"],
 
-Cell[BoxData["RAYPaper[\"MetricII\"]"], "Input"]
+Cell[BoxData["RAYPaper[m,\"MetricII\"]"], "Input"]
 }, Open]],
 
 Cell[CellGroupData[{
@@ -91,6 +91,20 @@ Cell["Use the raw expressions for algebra. Since the mixed metric component vani
 Cell[BoxData["m[\"EinsteinTK\"] === m[\"RicciTK\"]"], "Input"],
 
 Cell[BoxData["m[\"EinsteinTT\"] === (m[\"RicciTT\"] - m[\"MetricTT\"]*m[\"RicciScalar\"]/2)"], "Input"]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["The Hamiltonian constraint", "Section"],
+
+Cell["The compact coordinate component G_tt has no second time derivatives. Divide by minus g_tt for the normal projection. No matter source or field equation has been imposed.", "Text"],
+
+Cell[BoxData["normal = m[\"CompactEinsteinTT\"]/(-m[\"MetricTT\"]);"], "Input"],
+
+Cell[BoxData["FreeQ[m[\"CompactEinsteinTT\"], RAYTensor[\"K\:0307\",_]]"], "Input"],
+
+Cell["The full raw report is held to keep the notebook short. Evaluate its inner call separately if needed.", "Text"],
+
+Cell[BoxData["HoldForm[RAYDynamicReport[m]]"], "Input"]
 }, Open]],
 
 Cell[CellGroupData[{

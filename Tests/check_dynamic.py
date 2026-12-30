@@ -6,7 +6,7 @@ lines=sys.stdin.read().splitlines()
 assert "CHECKS 29/29" in lines
 raw={k:s.expand(s.sympify(e.replace("^","**"))) for _,k,e in
      (line.split(maxsplit=2) for line in lines if line.startswith('JET '))}
-assert len(raw)==34,len(raw)
+assert len(raw)==36,len(raw)
 def geometry(g,d,h):
     # Arrays d[a,i,j], h[a,b,i,j] are ordinary coordinate derivatives.
     r=range(len(g))
@@ -92,6 +92,7 @@ def test(n,seed):
         assert val==expected,(seed,n,key,free,val,expected)
         count+=1
     check('RicciScalar',S);check('connttt',C[0,0,0])
+    check('CompactRicciScalar',S);check('CompactEinsteinTT',G[0,0])
     check('Trace',np.trace(inv@vel));check('TraceSquare',np.trace(inv@vel@inv@vel))
     check('TraceDerivative',np.trace(inv@acc-2*inv@vel@inv@vel))
     for i in range(1,4):

@@ -1,0 +1,81 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+
+Notebook[{
+Cell[CellGroupData[{
+Cell["Flat spacetime and curved coordinates", "Title"],
+
+Cell["Start with inertial coordinates. Then use the Euclidean plane to see why a nonzero connection does not imply curvature.", "Text"]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Load RAY", "Section"],
+
+Cell["Start a fresh kernel. Evaluate each input with Shift+Enter in order. The source file and version appear below.", "Text"],
+
+Cell[BoxData["dir = NotebookDirectory[];\npaths = {FileNameJoin[{dir, \"..\", \"RAY.wl\"}],\n  FileNameJoin[{dir, \"RAY.wl\"}],\n  FileNameJoin[{$UserBaseDirectory, \"Applications\", \"RAY.wl\"}]};\nfound = Select[paths, FileExistsQ];\nsource = If[found === {}, FindFile[\"RAY`\"], First[found]];\nIf[!StringQ[source], Print[\"RAY.wl missing. See QUICKSTART.md.\"]; Abort[]];\nIf[!MemberQ[$Packages, \"RAY`\"], Get[source], Print[\"Using the running kernel. Restart to change files.\"]; source = \"already loaded\"];\nPrint[\"Source: \", source];"], "Input"],
+
+Cell[BoxData["If[RAYVersion =!= \"1.7.0\", Print[\"Examples written for 1.7.0. Check the loaded file before continuing.\"]];\nRAYVersion"], "Input"]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Minkowski spacetime", "Section"],
+
+Cell["Component commands count coordinates from zero. A Wolfram list starts at one. Compare the two time components below.", "Text"],
+
+Cell[BoxData["RAYDefineMetric[\"Flat\", {t,x,y,z}, DiagonalMatrix[{-1,1,1,1}]];"], "Input"],
+
+Cell[BoxData["{RAYMetrics[], RAYCoordinates[], RAYDimension[], RAYSignature[]}"], "Input"],
+
+Cell[BoxData["{RAYMetric[], RAYInverseMetric[], RAYMetricDeterminant[], RAYVolumeElement[]}"], "Input"],
+
+Cell[BoxData["{RAYMetric[\"dd\",0,0], RAYRaw[\"Metric\",\"dd\"][[1,1]]}"], "Input"],
+
+Cell["All curvature invariants should vanish. Use RAYRaw for an algebraic comparison.", "Text"],
+
+Cell[BoxData["{RAYChristoffel[], RAYRiemann[], RAYRicci[\"dd\"], RAYRicciScalar[], RAYEinstein[\"dd\"]}"], "Input"],
+
+Cell[BoxData["{RAYWeyl[], RAYKretschmann[], RAYRicciSquared[], RAYWeylSquared[]}"], "Input"],
+
+Cell[BoxData["RAYRaw[RAYRicci[\"dd\"]] === ConstantArray[0,{4,4}]"], "Input"]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Polar coordinates on the plane", "Section"],
+
+Cell["Work at r > 0. The radial Christoffel component is minus r, but the Riemann tensor vanishes. Metric compatibility gives a second zero array.", "Text"],
+
+Cell[BoxData["RAYDefineMetric[\"Plane\",{r,ph},DiagonalMatrix[{1,r^2}],Assumptions->r>0];"], "Input"],
+
+Cell[BoxData["{RAYNonzeroChristoffel[], RAYNonzeroRiemann[], RAYNonzeroRicci[], RAYNonzeroEinstein[]}"], "Input"],
+
+Cell[BoxData["Simplify[RAYCovD[RAYRaw[\"Metric\",\"dd\"],\"dd\"]] === ConstantArray[0,{2,2,2}]"], "Input"],
+
+Cell[BoxData["RAYUseMetric[\"Flat\"];"], "Input"],
+
+Cell[BoxData["RAYNonzeroWeyl[]"], "Input"],
+
+Cell[BoxData["RAYClearCache[];"], "Input"],
+
+Cell[BoxData["RAYGeometry[]"], "Input"]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Reference and maintenance", "Section"],
+
+Cell[BoxData["RAYAbout[]"], "Input"],
+
+Cell[BoxData["RAYConventions[]"], "Input"],
+
+Cell[BoxData["RAYHelp[\"Ricci\"]"], "Input"],
+
+Cell["These examples are held so that evaluating this notebook cannot fetch or install software. To check online, run RAYCheckUpdate[] separately. To install, run just one updater. Restart the kernel afterwards. The legacy alias performs the same installation.", "Text"],
+
+Cell[BoxData["HoldForm[RAYCheckUpdate[]]"], "Input"],
+
+Cell[BoxData["HoldForm[RAYUpdate[]]"], "Input"],
+
+Cell[BoxData["HoldForm[RAYUpdateStandalone[]]"], "Input"]
+}, Open]]
+}, WindowTitle -> "RAY - Flat spacetime and curved coordinates", StyleDefinitions -> "Default.nb"]

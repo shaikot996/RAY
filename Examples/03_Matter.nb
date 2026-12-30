@@ -1,0 +1,53 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+
+Notebook[{
+Cell[CellGroupData[{
+Cell["Scalar and Maxwell stress tensors", "Title"],
+
+Cell["Vary a matter Lagrangian in 1+1 Minkowski coordinates. The background is fixed. No matter equation is imposed.", "Text"]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Load RAY", "Section"],
+
+Cell["Start a fresh kernel. Evaluate each input with Shift+Enter in order. The source file and version appear below.", "Text"],
+
+Cell[BoxData["dir = NotebookDirectory[];\npaths = {FileNameJoin[{dir, \"..\", \"RAY.wl\"}],\n  FileNameJoin[{dir, \"RAY.wl\"}],\n  FileNameJoin[{$UserBaseDirectory, \"Applications\", \"RAY.wl\"}]};\nfound = Select[paths, FileExistsQ];\nsource = If[found === {}, FindFile[\"RAY`\"], First[found]];\nIf[!StringQ[source], Print[\"RAY.wl missing. See QUICKSTART.md.\"]; Abort[]];\nIf[!MemberQ[$Packages, \"RAY`\"], Get[source], Print[\"Using the running kernel. Restart to change files.\"]; source = \"already loaded\"];\nPrint[\"Source: \", source];"], "Input"],
+
+Cell[BoxData["If[RAYVersion =!= \"1.7.0\", Print[\"Examples written for 1.7.0. Check the loaded file before continuing.\"]];\nRAYVersion"], "Input"]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Scalar field", "Section"],
+
+Cell[BoxData["RAYDefineMetric[\"Lab\",{t,x},DiagonalMatrix[{-1,1}]];"], "Input"],
+
+Cell[BoxData["q = RAYMetricVariables[];\nq // MatrixForm"], "Input"],
+
+Cell["Keep the mixed inverse metric variable through the variation, even though the background is diagonal.", "Text"],
+
+Cell[BoxData["lag = RAYScalarLagrangian[psi[t,x],V[psi[t,x]]];\nlag"], "Input"],
+
+Cell[BoxData["RAYMatterAction[lag];"], "Input"],
+
+Cell[BoxData["RAYStressTensor[\"dd\"]"], "Input"],
+
+Cell[BoxData["stress = RAYRaw[\"StressTensor\",\"dd\"];\nSimplify[stress[[1,2]]-D[psi[t,x],t] D[psi[t,x],x]]"], "Input"],
+
+Cell["Expect zero. The next cell constructs the equations with arbitrary coupling kappa. Generic scalar data need not satisfy them.", "Text"],
+
+Cell[BoxData["RAYEinsteinEquations[RAYRaw[\"Einstein\",\"dd\"],stress,\"Coupling\"->kappa,\"Components\"->\"All\"]"], "Input"]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Electric field", "Section"],
+
+Cell["The new action replaces the stored stress tensor. The electric field has energy density field\:00b2/2 and longitudinal pressure -field\:00b2/2.", "Text"],
+
+Cell[BoxData["RAYMatterAction[RAYMaxwellLagrangian[{{0,field},{-field,0}}]];"], "Input"],
+
+Cell[BoxData["Simplify[RAYRaw[\"StressTensor\",\"dd\"]-DiagonalMatrix[{field^2/2,-field^2/2}]]"], "Input"]
+}, Open]]
+}, WindowTitle -> "RAY - Scalar and Maxwell stress tensors", StyleDefinitions -> "Default.nb"]

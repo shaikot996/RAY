@@ -12,7 +12,7 @@ checks={
  (uniform["Connection"]["t_ii"]/.t->0)==={1/4,1/4,1/4},
  FreeQ[RAYExpandDynamic[m["RicciKL"]],RAYTensor["K"|"K̇",_]],
  FreeQ[RAYExpandDynamic[m["RicciTK"]],RAYTensor["∇̃K",_]],
- RAYVersion==="1.6.0",Length[DownValues[RAYDoubleWarpedGeometry]]>0,
+ RAYVersion==="1.7.0",Length[DownValues[RAYDoubleWarpedGeometry]]>0,
  m["Dimension"]===4+n,Length[m["RicciII"]]===3,
  m["RicciTI"]===0,m["RicciIK"]===0,m["RicciIJOffDiagonal"]===0,
  m["EinsteinTI"]===0,m["EinsteinIK"]===0,m["EinsteinIJOffDiagonal"]===0,
@@ -35,6 +35,7 @@ encode[RAYTensor[name_,idx_]]:=Symbol[StringJoin[
  Sequence@@(First/@idx)]];
 emit[key_,expr_]:=Print["JET ",key," ",InputForm[expr/.{t->0,y->0}/.
  {v_RAYTensor:>encode[v],RAYIntrinsicScalar["Internal"]->curv}]];
+emit["CompactRicciScalar",m["CompactRicciScalar"]];emit["CompactEinsteinTT",m["CompactEinsteinTT"]];
 Do[emit[key,m[key]],{key,{"RicciTT","RicciTK","RicciKL","RicciScalar","EinsteinTT","EinsteinTK","EinsteinKL"}}];
 Do[emit[key<>ToString[j],m[key][[j]]],{key,{"RicciII","EinsteinII"}},{j,3}];
 Do[emit["conn"<>StringReplace[key,"_"->""],m["Connection"][key]],{key,{"t_tt","t_tk","t_kl","k_tt","k_tl","p_kl"}}];

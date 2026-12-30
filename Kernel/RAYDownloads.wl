@@ -71,3 +71,19 @@ $rayHelpRows=Join[$rayHelpRows,{
  {"RAYUpdate[]","Verify SHA256 and install the latest RAY.wl, backing up the previous version."},
  {"RAYUpdateStandalone[]","Compatibility alias of RAYUpdate[]; the installed file is RAY.wl."}
 }];
+
+(* Explicit network check only. Never evaluate downloaded text. *)
+rayVersionParts[s_String]:=If[StringMatchQ[s,RegularExpression["[0-9]+[.][0-9]+[.][0-9]+"]],
+ FromDigits /@ StringSplit[s,"."],$Failed];
+rayVersionNewer[a_String,b_String]:=Module[{x=rayVersionParts[a],y=rayVersionParts[b]},
+ If[x===$Failed||y===$Failed,Return[$Failed]];
+ x=!=y && OrderedQ[{y,x}]];
+RAYCheckUpdate[]:=Module[{data,tag,latest,new},
+ data=Quiet@Check[Import["https://api.github.com/repos/shaikot996/RAY/releases/latest","RawJSON"],$Failed];
+ If[!AssociationQ[data],Return[rayFail["RAYCheckUpdate: cannot read GitHub release metadata."]]];
+ tag=data["tag_name"];
+ If[!StringQ[tag]||!StringStartsQ[tag,"v"],Return[rayFail["RAYCheckUpdate: missing release tag."]]];
+ latest=StringDrop[tag,1];new=rayVersionNewer[latest,$RAYVersion];
+ If[new===$Failed,Return[rayFail["RAYCheckUpdate: invalid release version."]]];
+ <|"Loaded"->$RAYVersion,"Latest"->latest,"UpdateAvailable"->new|>];
+$rayHelpRows=Append[$rayHelpRows,{"RAYCheckUpdate[]","Compare versions without changing files."}];

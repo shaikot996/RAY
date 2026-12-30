@@ -30,11 +30,22 @@ Needs["RAY`"];
 RAYVersion
 ~~~
 
-Future updates:
+## Updating an installed copy
+
+Loading RAY does not access GitHub. From 1.7.0, run `RAYCheckUpdate[]` to compare with the latest release. From 1.6.0 or later, install the latest published release with
 
 ~~~mathematica
 RAYUpdate[]
 ~~~
+
+Restart the kernel and evaluate the following cells separately to bypass older copies elsewhere on the search path.
+
+~~~mathematica
+Get[FileNameJoin[{$UserBaseDirectory,"Applications","RAY.wl"}]]
+RAYVersion
+~~~
+
+Examples in a source checkout prefer the package in that checkout. Update the checkout or extract a new [master folder](https://github.com/shaikot996/RAY/archive/refs/heads/main.zip) to use the new notebooks. A running kernel retains its definitions until restarted.
 
 RAYUpdateStandalone[] remains an older command name for the same verified updater.
 Existing installations are backed up to RAY.wl.previous.

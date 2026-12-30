@@ -1,0 +1,71 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+
+Notebook[{
+Cell[CellGroupData[{
+Cell["From abstract indices to components", "Title"],
+
+Cell["Use variance, symmetry and contraction rules, then lower the index of a registered vector in an explicit metric.", "Text"]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Load RAY", "Section"],
+
+Cell["Start a fresh kernel. Evaluate each input with Shift+Enter in order. The source file and version appear below.", "Text"],
+
+Cell[BoxData["dir = NotebookDirectory[];\npaths = {FileNameJoin[{dir, \"..\", \"RAY.wl\"}],\n  FileNameJoin[{dir, \"RAY.wl\"}],\n  FileNameJoin[{$UserBaseDirectory, \"Applications\", \"RAY.wl\"}]};\nfound = Select[paths, FileExistsQ];\nsource = If[found === {}, FindFile[\"RAY`\"], First[found]];\nIf[!StringQ[source], Print[\"RAY.wl missing. See QUICKSTART.md.\"]; Abort[]];\nIf[!MemberQ[$Packages, \"RAY`\"], Get[source], Print[\"Using the running kernel. Restart to change files.\"]; source = \"already loaded\"];\nPrint[\"Source: \", source];"], "Input"],
+
+Cell[BoxData["If[RAYVersion =!= \"1.7.0\", Print[\"Examples written for 1.7.0. Check the loaded file before continuing.\"]];\nRAYVersion"], "Input"]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Trace and antisymmetry", "Section"],
+
+Cell[BoxData["v = RAYTensor[\"V\",{RAYUp[a]}];\nw = RAYTensor[\"W\",{RAYDown[a]}];"], "Input"],
+
+Cell[BoxData["RAYIndexCheck[v w]"], "Input"],
+
+Cell["Canonicalization renames the contracted label. RAYDummy is the internal label used for that purpose.", "Text"],
+
+Cell[BoxData["{RAYCanonicalize[v w],RAYDummy[1]}"], "Input"],
+
+Cell[BoxData["RAYContract[RAYTensor[\"Delta\",{RAYUp[a],RAYDown[a]}],\"Dimension\"->4]"], "Input"],
+
+Cell[BoxData["RAYDeclareSymmetry[\"F\",\"Antisymmetric\"];"], "Input"],
+
+Cell[BoxData["f[i_,j_] := RAYTensor[\"F\",RAYDown /@ {i,j}]"], "Input"],
+
+Cell[BoxData["RAYCanonicalize[f[a,b]+f[b,a]]"], "Input"]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Differentiate and commute", "Section"],
+
+Cell["Compare a formal derivative with the expanded product rule. The cyclic sum of the all-lower Riemann tensor should reduce to zero.", "Text"],
+
+Cell[BoxData["{RAYNabla[RAYDown[b],v w],RAYAbstractCovD[v w,b]}"], "Input"],
+
+Cell[BoxData["RAYCovDCommutator[v,b,c]"], "Input"],
+
+Cell[BoxData["curv[i_,j_,k_,l_] := RAYTensor[\"Riemann\",RAYDown /@ {i,j,k,l}]"], "Input"],
+
+Cell[BoxData["RAYBianchiReduce[curv[a,b,c,d]+curv[a,c,d,b]+curv[a,d,b,c]]"], "Input"]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Lower a vector index", "Section"],
+
+Cell[BoxData["desc = RAYSymbolicMetric[\"Flat2\",{t,x},\"Symmetry\"->\"Diagonal\"];"], "Input"],
+
+Cell[BoxData["RAYInstantiateMetric[desc,DiagonalMatrix[{-1,1}]];"], "Input"],
+
+Cell[BoxData["RAYRegisterTensor[\"V\",{1,2},\"u\"];"], "Input"],
+
+Cell[BoxData["RAYToComponents[RAYTensor[\"V\",{RAYDown[a]}],{RAYDown[a]}]"], "Input"],
+
+Cell["Expect {-1,2}. Remove the registered components after use.", "Text"],
+
+Cell[BoxData["RAYUnregisterTensor[\"V\"]"], "Input"]
+}, Open]]
+}, WindowTitle -> "RAY - From abstract indices to components", StyleDefinitions -> "Default.nb"]

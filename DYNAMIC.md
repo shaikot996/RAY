@@ -108,3 +108,11 @@ file output. Use the notebook's own print or PDF save command as needed.
 
 To run the display checks from a fresh kernel at the repository root,
 load RAY.wl, then evaluate Get["Tests/RAY_Paper_Tests.wl"].
+
+## Compact expressions in 1.7.0
+
+For models built by RAYDynamicGeometry, `m["CompactEinsteinTT"]` gives the coordinate component, and `m["CompactRicciScalar"]` gives the spacetime scalar. RAYPaper uses these for the corresponding displays. The original raw keys are unchanged. The normal projection is `m["CompactEinsteinTT"]/(-m["MetricTT"])`. No field equations are assumed.
+
+The spatial curvature in the Gauss constraint is the intrinsic internal scalar minus six times the internal Laplacian of log warp and twelve times its squared gradient. The spacetime scalar has coefficients minus eight and minus twenty for those two terms. The two copies of an internal trace use distinct dummy labels. Direct structural comparison before dummy relabeling can therefore fail.
+
+The chart formatter recognizes Ω[t,y], σ[t] and α1[t] through α3[t] in their corresponding slots. Other functions keep their own names. The notation Ω in formal spatial derivatives always represents the exponential of the supplied log warp.

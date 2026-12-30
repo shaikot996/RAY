@@ -15,6 +15,7 @@ jobs:
           test -f Kernel/RAY.wl
           test -f PacletInfo.wl
           test -f README.md
+          test -f RELEASE_NOTES_v1.7.0.md
           test -f LICENSE
           test -f CITATION.cff
           test -f Tests/RAY_Tests.wl
@@ -47,15 +48,11 @@ jobs:
           test -f Tests/RAY_CrossWarped_Tests.wl
           test -f Tests/RAY_CrossWarp_Constant_Tests.wl
           test -f Tests/RAY_Update_Tests.wl
-          test -f RELEASE_NOTES_v1.6.0.md
           test -f PAPER_STYLE_WARPED_GUIDE.md
           test -f Examples/RAY_AppendixC_CrossWarped.wl
-          test -f RELEASE_NOTES_v1.6.0.md
           test -f Tests/RAY_CovariantWarped_Tests.wl
-          test -f RELEASE_NOTES_v1.6.0.md
           test -f Tests/RAY_SymbolicWarped_Tests.wl
           test -f SYMBOLIC_DN_GUIDE.md
-          test -f RELEASE_NOTES_v1.6.0.md
           test -f Tests/check_standalone_consistency.py
           test -f Tests/RAY_Handwritten_Tests.wl
           test -f Tests/RAY_Formatting_Tests.wl
@@ -63,8 +60,8 @@ jobs:
       - name: Check package context and version
         run: |
           grep -q 'BeginPackage\["RAY`"\]' Kernel/RAY.wl
-          grep -q '\$RAYVersion = "1.6.0"' Kernel/RAY.wl
-          grep -q '"Version" -> "1.6.0"' PacletInfo.wl
+          grep -q '\$RAYVersion = "1.7.0"' Kernel/RAY.wl
+          grep -q '"Version" -> "1.7.0"' PacletInfo.wl
 
       - name: Check source delimiters
         run: |
@@ -82,3 +79,6 @@ jobs:
 
       - name: Verify one-file distribution matches source modules
         run: python Tests/check_standalone_consistency.py
+
+      - name: Check notebook API coverage
+        run: python Tests/check_notebooks.py

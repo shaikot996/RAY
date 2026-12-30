@@ -1,0 +1,59 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+
+Notebook[{
+Cell[CellGroupData[{
+Cell["Crossed warp factors", "Title"],
+
+Cell["Let A depend only on internal coordinates and B only on external coordinates. Both reference metrics are arbitrary.", "Text"]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Load RAY", "Section"],
+
+Cell["Start a fresh kernel. Evaluate each input with Shift+Enter in order. The source file and version appear below.", "Text"],
+
+Cell[BoxData["dir = NotebookDirectory[];\npaths = {FileNameJoin[{dir, \"..\", \"RAY.wl\"}],\n  FileNameJoin[{dir, \"RAY.wl\"}],\n  FileNameJoin[{$UserBaseDirectory, \"Applications\", \"RAY.wl\"}]};\nfound = Select[paths, FileExistsQ];\nsource = If[found === {}, FindFile[\"RAY`\"], First[found]];\nIf[!StringQ[source], Print[\"RAY.wl missing. See QUICKSTART.md.\"]; Abort[]];\nIf[!MemberQ[$Packages, \"RAY`\"], Get[source], Print[\"Using the running kernel. Restart to change files.\"]; source = \"already loaded\"];\nPrint[\"Source: \", source];"], "Input"],
+
+Cell[BoxData["If[RAYVersion =!= \"1.7.0\", Print[\"Examples written for 1.7.0. Check the loaded file before continuing.\"]];\nRAYVersion"], "Input"]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Compare derivative conventions", "Section"],
+
+Cell[BoxData["cov = RAYCrossWarpedGeometry[d,n,A,B,\"DerivativeForm\"->\"Covariant\"];"], "Input"],
+
+Cell[BoxData["part = RAYCrossWarpedGeometry[d,n,A,B,\"DerivativeForm\"->\"Partial\"];"], "Input"],
+
+Cell[BoxData["RAYCrossWarpedReport[cov]"], "Input"],
+
+Cell["For a scalar Hessian the connection correction must be retained. Every difference below should be zero.", "Text"],
+
+Cell[BoxData["keys = {\"RicciExternal\",\"RicciInternal\",\"RicciMixed\",\"RicciScalar\",\"EinsteinExternal\",\"EinsteinInternal\",\"EinsteinMixed\"};"], "Input"],
+
+Cell[BoxData["Table[Expand[RAYCrossToCovariant[part[key]]-cov[key]],{key,keys}]"], "Input"]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Inspect the operators", "Section"],
+
+Cell["The Hat frame is external and the Tilde frame internal. Compare the covariant and partial representations of the same Hessian.", "Text"],
+
+Cell[BoxData["{RAYFrameTensor[\"Hat\",\"Metric\",{\"\:03bc\",\"\:03bd\"}],RAYFrameScalar[\"Tilde\",\"Ricci\"],RAYFramePartial[\"Tilde\",\"m\",A]}"], "Input"],
+
+Cell[BoxData["hess = RAYFrameHessian[\"Hat\",\"\:03bc\",\"\:03bd\",B];\npartial = RAYFramePartialHessian[\"Hat\",\"\:03bc\",\"\:03bd\",B]-RAYFrameConnectionTerm[\"Hat\",\"\:03bc\",\"\:03bd\",B];\nExpand[RAYCrossToCovariant[partial]-hess]"], "Input"],
+
+Cell[BoxData["{RAYFrameBox[\"Hat\",B],RAYFramePartialBox[\"Hat\",B],RAYFrameNorm[\"Hat\",B]}"], "Input"]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Ten dimensions", "Section"],
+
+Cell["At d=4 and n=6 the mixed coefficient is 8. A constant internal warp removes this mixed term.", "Text"],
+
+Cell[BoxData["RAYCrossWarpedGeometry[4,6,A,B][\"RicciMixed\"] // RAYPretty"], "Input"],
+
+Cell[BoxData["RAYCrossWarpedGeometry[4,6,0,B][\"RicciMixed\"]"], "Input"]
+}, Open]]
+}, WindowTitle -> "RAY - Crossed warp factors", StyleDefinitions -> "Default.nb"]

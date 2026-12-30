@@ -1,0 +1,45 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+
+Notebook[{
+Cell[CellGroupData[{
+Cell["Evolution with two initial conditions", "Title"],
+
+Cell["Use a harmonic oscillator with an analytic solution to check the numerical interface. This example requires NDSolve in Mathematica.", "Text"]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Load RAY", "Section"],
+
+Cell["Start a fresh kernel. Evaluate each input with Shift+Enter in order. The source file and version appear below.", "Text"],
+
+Cell[BoxData["dir = NotebookDirectory[];\npaths = {FileNameJoin[{dir, \"..\", \"RAY.wl\"}],\n  FileNameJoin[{dir, \"RAY.wl\"}],\n  FileNameJoin[{$UserBaseDirectory, \"Applications\", \"RAY.wl\"}]};\nfound = Select[paths, FileExistsQ];\nsource = If[found === {}, FindFile[\"RAY`\"], First[found]];\nIf[!StringQ[source], Print[\"RAY.wl missing. See QUICKSTART.md.\"]; Abort[]];\nIf[!MemberQ[$Packages, \"RAY`\"], Get[source], Print[\"Using the running kernel. Restart to change files.\"]; source = \"already loaded\"];\nPrint[\"Source: \", source];"], "Input"],
+
+Cell[BoxData["If[RAYVersion =!= \"1.7.0\", Print[\"Examples written for 1.7.0. Check the loaded file before continuing.\"]];\nRAYVersion"], "Input"]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Evolve the initial data", "Section"],
+
+Cell["Solutions in order should be sin(t) and cos(t). Both have unit frequency.", "Text"],
+
+Cell[BoxData["eqs = {u''[t]+u[t]==0};\ndata = {{u[0]==0,u'[0]==1},{u[0]==1,u'[0]==0}};"], "Input"],
+
+Cell[BoxData["sol = RAYSolve[eqs,{u},{t,0,12},data];"], "Input"]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Check accuracy before plotting", "Section"],
+
+Cell["Compare both solutions on the same grid. The maximum absolute error should be small compared with unit amplitude.", "Text"],
+
+Cell[BoxData["curves = (u[t] /. #)& /@ sol[\"Solutions\"];\nMax[Abs[Flatten[Table[curves-{Sin[t],Cos[t]},{t,0.,12.,0.1}]]]]"], "Input"],
+
+Cell[BoxData["RAYPlot[sol,{u[t],u'[t]},\"Colors\"->{Blue,Red},\"Frame\"->True,\"FrameLabel\"->{\"t\",\"Amplitude\"}]"], "Input"],
+
+Cell["For the interactive interface, copy the inner call to its own cell. It opens a dialog.", "Text"],
+
+Cell[BoxData["HoldForm[RAYSolveWizard[eqs,{u},{t,0,12}]]"], "Input"]
+}, Open]]
+}, WindowTitle -> "RAY - Evolution with two initial conditions", StyleDefinitions -> "Default.nb"]

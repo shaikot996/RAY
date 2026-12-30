@@ -1,0 +1,55 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+
+Notebook[{
+Cell[CellGroupData[{
+Cell["Covariant derivatives on the base", "Title"],
+
+Cell["Compute the Hessian of a warp on a two-dimensional expanding base while keeping the fiber dimension symbolic.", "Text"]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Load RAY", "Section"],
+
+Cell["Start a fresh kernel. Evaluate each input with Shift+Enter in order. The source file and version appear below.", "Text"],
+
+Cell[BoxData["dir = NotebookDirectory[];\npaths = {FileNameJoin[{dir, \"..\", \"RAY.wl\"}],\n  FileNameJoin[{dir, \"RAY.wl\"}],\n  FileNameJoin[{$UserBaseDirectory, \"Applications\", \"RAY.wl\"}]};\nfound = Select[paths, FileExistsQ];\nsource = If[found === {}, FindFile[\"RAY`\"], First[found]];\nIf[!StringQ[source], Print[\"RAY.wl missing. See QUICKSTART.md.\"]; Abort[]];\nIf[!MemberQ[$Packages, \"RAY`\"], Get[source], Print[\"Using the running kernel. Restart to change files.\"]; source = \"already loaded\"];\nPrint[\"Source: \", source];"], "Input"],
+
+Cell[BoxData["If[RAYVersion =!= \"1.7.0\", Print[\"Examples written for 1.7.0. Check the loaded file before continuing.\"]];\nRAYVersion"], "Input"]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Coordinate calculation", "Section"],
+
+Cell["The base metric is diag(-1,exp(2t)). The mixed Christoffel correction is minus the x derivative of the warp, hence -t for B=t x.", "Text"],
+
+Cell[BoxData["base = DiagonalMatrix[{-1,Exp[2 t]}];"], "Input"],
+
+Cell[BoxData["geo = RAYCovariantWarpedMetric[\"Base\",{t,x},base,n,t x,\"IntrinsicGeometry\"->\"General\"];"], "Input"],
+
+Cell[BoxData["geo[\"WarpCovariantHessian\"] // MatrixForm"], "Input"],
+
+Cell[BoxData["Simplify[geo[\"WarpCovariantHessian\"][[1,2]]-D[t x,t,x]+t]"], "Input"],
+
+Cell[BoxData["geo[\"FullRicciScalar\"] // RAYPretty"], "Input"],
+
+Cell[BoxData["RAYCovariantWarpedReport[geo]"], "Input"]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Formal operators", "Section"],
+
+Cell["The formal calculation leaves the reference curvature and differential operators unevaluated. Compare the trace and gradient terms with the coordinate result.", "Text"],
+
+Cell[BoxData["formal = RAYAbstractWarpedCurvature[d,n,b[t,x]];"], "Input"],
+
+Cell[BoxData["formal[\"RicciScalar\"] // RAYPretty"], "Input"],
+
+Cell[BoxData["{RAYPartialD[b[t,x],i],RAYCovariantHessian[b[t,x],RAYDown[i],RAYDown[j]],RAYCovariantBox[b[t,x]],RAYGradientNorm[b[t,x]]}"], "Input"],
+
+Cell["Optional identity for a conformal rescaling. This returns a separate formula and does not change the base or the raw cosmology model.", "Text"],
+
+Cell[BoxData["RAYWeylRescale[d,omega][\"RicciScalar\"]"], "Input"]
+}, Open]]
+}, WindowTitle -> "RAY - Covariant derivatives on the base", StyleDefinitions -> "Default.nb"]

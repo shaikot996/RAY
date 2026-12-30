@@ -1,4 +1,4 @@
-(* RAY standalone v1.6.0 — evolving internal geometry. *)
+(* RAY standalone v1.7.0 — evolving internal geometry. *)
 
 (* ::Package:: *)
 
@@ -264,6 +264,7 @@ RAYFrameConnectionTerm::usage = "RAYFrameConnectionTerm[frame,index1,index2,phi]
 RAYFrameBox::usage = "RAYFrameBox[frame,phi] denotes the Laplace-Beltrami operator of the frame.";
 RAYFramePartialBox::usage = "RAYFramePartialBox[frame,phi] displays the Laplace-Beltrami operator as a partial-plus-connection contraction.";
 RAYFrameNorm::usage = "RAYFrameNorm[frame,phi] denotes g^ij partial_i phi partial_j phi on the frame.";
+RAYCheckUpdate::usage="RAYCheckUpdate[] compares the loaded version with the latest GitHub release without installing it.";
 RAYUpdate::usage = "RAYUpdate[] installs the latest self-contained RAY.wl with SHA256 verification."; 
 RAYUpdateStandalone::usage = "RAYUpdateStandalone[] is a compatibility alias for RAYUpdate[].";
 
@@ -275,7 +276,7 @@ RAYPaper::usage="RAYPaper[] typesets raw metric equations. RAYPaper[key] or RAYP
 RAYPaperKeys::usage="RAYPaperKeys[] lists supported metric and curvature keys.";
 Begin["`Private`"];
 
-$RAYVersion = "1.6.0";
+$RAYVersion = "1.7.0";
 RAYVersion := $RAYVersion;
 
 $rayMetrics = <||>;
@@ -1482,35 +1483,6 @@ RAYAbout[] := Grid[
 ];
 
 (* Optional development modules: loaded before leaving the private context. *)
-
-
-
-
-
-
-
-
-
-
-
-
-$rayHelpRows=Join[$rayHelpRows,{
-  {"RAYRaw[RAYRicci[dd]]","Raw form of a complete RAY geometry call."},
-  {"RAYMetricVariables[]","Symmetric formal inverse metric variables for varying matter Lagrangians."},
-  {"RAYMatterAction[L]","Calculate the Hilbert stress tensor from a matter Lagrangian."},
-  {"RAYStressTensor[dd]","Component stress tensor; use RAYRaw for algebra."},
-  {"RAYEinsteinEquations[G,T]","Einstein equations with optional cosmological constant/coupling; T defaults to zero."},
-  {"RAYCovD[tensor,config]","Component covariant derivative (derivative index first)."},
-  {"RAYWarpedMetric[name,blocks]","Metric with independently warped diagonal blocks."},
-  {"RAYSymbolicMetric[name,dim]","Formal abstract metric and coordinate-component descriptor."},
-  {"RAYAbstractCovD[expr,index]","Formal covariant derivative with product rule and metric compatibility."},
-  {"RAYConventions[]","Dimension, signature and field-equation conventions."},
-  {"RAYSolve[eqs,fields,domain,ICs]","Numerically solve one or many IC sets."},
-  {"RAYPlot[solution,quantities]","Quantity-color-consistent, IC-style-distinct plots."},
-  {"RAYSolveWizard[eqs,fields,domain]","Interactive notebook dialog for numeric workflow."}
-}];
-
-
 (* --- Embedded Kernel/RAYRawExtensions.wl --- *)
 (* RAY raw-access extension, evaluated inside the package Private context. *)
 SetAttributes[RAYRaw, HoldFirst];
@@ -1577,7 +1549,6 @@ RAYRaw[RAYVorticity,c_String] := RAYRaw["Vorticity",c];
 RAYRaw[RAYChristoffel] := rayGamma[];
 RAYRaw[RAYRicciScalar] := rayRicciScalar[];
 RAYRaw[RAYKretschmann] := rayKretschmann[];
-
 
 (* --- Embedded Kernel/RAYMatter.wl --- *)
 (* Explicit matter action, Hilbert stress tensor, field-equation construction. *)
@@ -1726,7 +1697,6 @@ RAYEinsteinEquations[einstein_List,stress_,OptionsPattern[]] /;
    _,eq
   ]
 ];
-
 
 (* --- Embedded Kernel/RAYNumerics.wl --- *)
 (* RAY numerical evolution and reproducible multi-IC plotting. *)
@@ -1905,7 +1875,6 @@ RAYSolveWizard[equations_List,fields_List,domain:{_Symbol,_,_}] :=
   ]
  ];
 
-
 (* --- Embedded Kernel/RAYSymbolic.wl --- *)
 (* RAY: component covariant derivatives, warped metric products, and
    conservative abstract-index starter (not a replacement for xAct). *)
@@ -2038,7 +2007,6 @@ RAYConventions[] := Grid[
    "Formal tensors/product rule only; xAct-level canonicalization is not implemented"}
  },Frame->All,Alignment->Left
 ];
-
 
 (* --- Embedded Kernel/RAYAbstractAlgebra.wl --- *)
 (* RAY abstract-index algebra, v1.2 development.
@@ -2446,7 +2414,6 @@ $rayHelpRows=Join[$rayHelpRows,{
  {"RAYToComponents[RAYAbstractCovD[...],free]","Evaluate an abstract covariant derivative as explicit RAYCovD components."}
 }];
 
-
 (* --- Embedded Kernel/RAYFormatting.wl --- *)
 (* ::Package:: *)
 (* RAY notebook presentation, v1.1.1.
@@ -2632,7 +2599,6 @@ $rayHelpRows=Join[$rayHelpRows,{
  {"RAYTensor[name,indices]","Automatically typeset A^a, g_ab, R^a_bcd, etc. in StandardForm and TraditionalForm."},
  {"RAYNabla[index,expr]","Automatically typeset a covariant derivative with upper/lower derivative index."}
 }];
-
 
 (* --- Embedded Kernel/RAYHandwritten.wl --- *)
 (* ::Package:: *)
@@ -2883,7 +2849,6 @@ $rayHelpRows=Join[$rayHelpRows,{
  {"RAYRicci[dd]","Readable nonzero Ricci components, preserving full underlying tensor data."},
  {"RAW[expr] (or expr // RAW)","Mathematica notebook input syntax: primes, square brackets, complete raw expressions and unformatted RAYTensor code."}
 }];
-
 
 (* --- Embedded Kernel/RAYSymbolicWarped.wl --- *)
 (* ::Package:: *)
@@ -3162,7 +3127,6 @@ $rayHelpRows=Join[$rayHelpRows,{
  {"RAYIntrinsicScalar[name]","Placeholder for an unspecified intrinsic scalar curvature of a spatial reference metric."}
 }];
 
-
 (* --- Embedded Kernel/RAYCovariantWarped.wl --- *)
 (* ::Package:: *)
 (* RAY warped product with an arbitrary coordinate-dependent base metric:
@@ -3330,7 +3294,6 @@ $rayHelpRows=Join[$rayHelpRows,{
  {"RAYAbstractWarpedCurvature[d,n,B]","Exact covariant warped Ricci formulas with both d and n symbolic and abstract base curvature."},
  {"RAYWeylRescale[d,omega]","Exact d-dimensional conformal transformation of Ricci tensor/scalar using base covariant derivatives."}
 }];
-
 
 (* --- Embedded Kernel/RAYCrossWarped.wl --- *)
 (* ::Package:: *)
@@ -3573,7 +3536,6 @@ $rayHelpRows=Join[$rayHelpRows,{
  {"RAYCrossWarpedReport[model]","Display Ricci and Einstein block equations in paper-style symbolic notation."}
 }];
 
-
 (* --- Embedded Kernel/RAYDownloads.wl --- *)
 (* ::Package:: *)
 (* Verified RAY.wl updater; FileHash uses raw file bytes. *)
@@ -3647,6 +3609,39 @@ RAYUpdateStandalone[OptionsPattern[]]:=Module[
 $rayHelpRows=Join[$rayHelpRows,{
  {"RAYUpdate[]","Verify SHA256 and install the latest RAY.wl, backing up the previous version."},
  {"RAYUpdateStandalone[]","Compatibility alias of RAYUpdate[]; the installed file is RAY.wl."}
+}];
+
+(* Explicit network check only. Never evaluate downloaded text. *)
+rayVersionParts[s_String]:=If[StringMatchQ[s,RegularExpression["[0-9]+[.][0-9]+[.][0-9]+"]],
+ FromDigits /@ StringSplit[s,"."],$Failed];
+rayVersionNewer[a_String,b_String]:=Module[{x=rayVersionParts[a],y=rayVersionParts[b]},
+ If[x===$Failed||y===$Failed,Return[$Failed]];
+ x=!=y && OrderedQ[{y,x}]];
+RAYCheckUpdate[]:=Module[{data,tag,latest,new},
+ data=Quiet@Check[Import["https://api.github.com/repos/shaikot996/RAY/releases/latest","RawJSON"],$Failed];
+ If[!AssociationQ[data],Return[rayFail["RAYCheckUpdate: cannot read GitHub release metadata."]]];
+ tag=data["tag_name"];
+ If[!StringQ[tag]||!StringStartsQ[tag,"v"],Return[rayFail["RAYCheckUpdate: missing release tag."]]];
+ latest=StringDrop[tag,1];new=rayVersionNewer[latest,$RAYVersion];
+ If[new===$Failed,Return[rayFail["RAYCheckUpdate: invalid release version."]]];
+ <|"Loaded"->$RAYVersion,"Latest"->latest,"UpdateAvailable"->new|>];
+$rayHelpRows=Append[$rayHelpRows,{"RAYCheckUpdate[]","Compare versions without changing files."}];
+
+
+$rayHelpRows=Join[$rayHelpRows,{
+  {"RAYRaw[RAYRicci[dd]]","Raw form of a complete RAY geometry call."},
+  {"RAYMetricVariables[]","Symmetric formal inverse metric variables for varying matter Lagrangians."},
+  {"RAYMatterAction[L]","Calculate the Hilbert stress tensor from a matter Lagrangian."},
+  {"RAYStressTensor[dd]","Component stress tensor; use RAYRaw for algebra."},
+  {"RAYEinsteinEquations[G,T]","Einstein equations with optional cosmological constant/coupling; T defaults to zero."},
+  {"RAYCovD[tensor,config]","Component covariant derivative (derivative index first)."},
+  {"RAYWarpedMetric[name,blocks]","Metric with independently warped diagonal blocks."},
+  {"RAYSymbolicMetric[name,dim]","Formal abstract metric and coordinate-component descriptor."},
+  {"RAYAbstractCovD[expr,index]","Formal covariant derivative with product rule and metric compatibility."},
+  {"RAYConventions[]","Dimension, signature and field-equation conventions."},
+  {"RAYSolve[eqs,fields,domain,ICs]","Numerically solve one or many IC sets."},
+  {"RAYPlot[solution,quantities]","Quantity-color-consistent, IC-style-distinct plots."},
+  {"RAYSolveWizard[eqs,fields,domain]","Interactive notebook dialog for numeric workflow."}
 }];
 
 (* --- Embedded Kernel/RAYDoublyTwisted.wl --- *)
@@ -3961,7 +3956,7 @@ RAYDynamicGeometry::input="Use positive integer or symbolic n, a time symbol, no
 Options[RAYDynamicGeometry]={"SpatiallyUniformWarp"->False};
 RAYDynamicGeometry[n_,t_Symbol,lapse_,a_,alpha_List,labels_List:{"k","l"},OptionsPattern[]] := Module[
  {k,l,d,u,g,gi,h,hd,b,da,dd,div,gradv,v,vp,b2,c,cp,f,p,tot,lap,norm,
-  rt,ri,rk,rkl,rs,ei,kin,trace,conn,uniform},
+  rt,ri,rk,rkl,rs,ei,kin,trace,conn,uniform,spatial,quadratic,compactR,compactG},
  If[!(Head[n]===Symbol||IntegerQ[n]&&n>0)||Length[alpha]!=3||
     TrueQ[lapse==0]||!MatchQ[labels,{_String,_String}]||
     Length[Union[labels,{"p","q","r","s"}]]!=6,
@@ -3995,6 +3990,11 @@ RAYDynamicGeometry[n_,t_Symbol,lapse_,a_,alpha_List,labels_List:{"k","l"},Option
     (hd[k,l]+(tot-p)h[k,l]-2 h[k,"p"] gi["p","q"] h["q",l])/f;
  trace=RAYIntrinsicScalar["Internal"]-4(lap+norm)+(vp+(tot-p)gi["r","s"] h["r","s"])/f;
  rs=-rt/f+Total[ri/ei]+trace;
+ (* Gauss constraint in coordinate time. Distinct dummy pairs in the two traces. *)
+ spatial=RAYIntrinsicScalar["Internal"]-6 lap-12 norm;
+ quadratic=tot (Total[c]+gi["r","s"] h["r","s"]);
+ compactG=(f spatial+quadratic-c.c-b2)/2;
+ compactR=RAYIntrinsicScalar["Internal"]-8 lap-20 norm+(2 (Total[cp]+vp-p tot)+quadratic+c.c+b2)/f;
  kin=<|"K"->h[k,l],"Trace"->v,"TraceDerivative"->vp,"TraceSquare"->b2,
     "TraceFree"->h[k,l]-v g[k,l]/n,
     "InverseDerivative"->-2 gi[k,"p"] h["p","q"] gi["q",l]|>;
@@ -4003,10 +4003,12 @@ RAYDynamicGeometry[n_,t_Symbol,lapse_,a_,alpha_List,labels_List:{"k","l"},Option
     "k_ii"->-ei gi[k,"p"] da["p"],"k_tl"->b[k,l],
     "p_kl"->RAYTensor["Γ̃",{u["p"],d[k],d[l]}]|>;
  <|"Dimension"->4+n,"Time"->t,"LogWarp"->a,"Indices"->labels,
+   "ChartFields"->Join[{If[Head[a]===Log,First[a],None],If[Head[lapse]===Power&&First[lapse]===E,2 Last[lapse],None]},alpha],
    "MetricTT"->-f,"MetricII"->ei,"MetricKL"->g[k,l],
    "Connection"->conn,"Deformation"->kin,
    "RicciTT"->rt,"RicciII"->ri,"RicciTK"->rk,"RicciKL"->rkl,
    "RicciTI"->0,"RicciIK"->0,"RicciIJOffDiagonal"->0,
+   "CompactEinsteinTT"->compactG,"CompactRicciScalar"->compactR,
    "RicciInternalTrace"->trace,"RicciScalar"->rs,
    "EinsteinTT"->rt+f rs/2,"EinsteinII"->ri-ei rs/2,
    "EinsteinKL"->rkl-g[k,l] rs/2,"EinsteinTK"->rk,
@@ -4070,6 +4072,17 @@ rayPTensor[name_,idx_]:=Module[{a=First/@idx,sub,base},
  "∂Ȧ",rayRowBox[{rayPD[First[a]],rayPD["t"],"ln","Ω"}],
  "∇̃∇̃A",rayRowBox[{rayPN[First[a]],rayPN[Last[a]],"ln","Ω"}],
  _,ToBoxes[RAYTensor[name,idx],TraditionalForm]]];
+(* Match only the standard chart. Keep other user functions intact. *)
+rayChartRules[m_]:=Module[{tm=m["Time"],args,fn,fields,rules={},target},
+ If[!MemberQ[Keys[m],"ChartFields"],Return[{}]];
+ fields=m["ChartFields"];
+ Do[args=fields[[i]];fn=Head[args];
+  If[Head[fn]===Symbol && SymbolName[fn]=== {"Ω","σ","α1","α2","α3"}[[i]] &&
+     If[i===1,Length[args]===2 && Last[args]=!=tm && First[args]===tm && Head[Last[args]]===Symbol && SymbolName[Last[args]]==="y",
+      Length[args]===1 && First[args]===tm],
+   target={paperOmega,paperSigma,paperOne,paperTwo,paperThree}[[i]][paperT];
+   rules=Join[rules,{args->target,D[args,tm]->D[target,paperT],D[args,{tm,2}]->D[target,{paperT,2}]}]],
+ {i,5}];rules];
 rayPExpr[expr_]:=RAYExpandDynamic[expr]/.{
  RAYTensor[name_,idx_]:>rayPAtom[rayPTensor[name,idx]],
  RAYIntrinsicScalar["Internal"]:>rayPAtom[rayPB["R"]],
@@ -4123,7 +4136,9 @@ RAYPaper[m_Association,All]:=Block[{$IterationLimit=1000000},Column[Prepend[
 RAYPaper[m_Association,key_String]:=Block[{$IterationLimit=1000000},
  If[!MemberQ[rayPaperKeys,key]||!MemberQ[Keys[m],key]||!MemberQ[Keys[m],"Indices"]||
  !MemberQ[Keys[m],"Time"],Message[RAYPaper::bad];Return[$Failed]];
- rayPSingle[m["Indices"],m["Time"],key,m[key]]];
+ rayPSingle[m["Indices"],m["Time"],key,
+   If[MemberQ[{"EinsteinTT","RicciScalar"},key]&&MemberQ[Keys[m],"Compact"<>key],
+    m["Compact"<>key],m[key]] /. rayChartRules[m]]];
 rayPSingle[labels_,time_,key_,v_]:=Module[{lines,eq,tm},
  tm=If[time===paperT,"t",ToString[time,InputForm]];
  eq[x_,i_]:=Module[{rhs,lhs},rhs=rayPBox[rayPExpr[x]];lhs=rayPLHS[labels,tm,key,i];

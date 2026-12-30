@@ -8,7 +8,7 @@ ii=RAYPaper["MetricII"];
 tk=RAYPaper["RicciTK"];
 kl=RAYPaper["RicciKL"];
 allkeys=RAYPaperKeys[];
-checks={RAYVersion==="1.6.0",Length[allkeys]===19,
+checks={RAYVersion==="1.7.0",Length[allkeys]===19,
  FreeQ[{tt,ii,tk,kl},_RAY`Private`rayPAtom],FreeQ[{tt,ii,tk,kl},_RAY`Private`rayPScalar],
  !FreeQ[tk,_RAY`Private`rayFractionBox],!FreeQ[kl,_RAY`Private`rayOverscriptBox],
  Length[DeleteDuplicates[allkeys]]===19,Length[RAYNotation[]]>0,

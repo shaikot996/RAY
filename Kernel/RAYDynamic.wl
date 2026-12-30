@@ -4,7 +4,7 @@ RAYDynamicGeometry::input="Use positive integer or symbolic n, a time symbol, no
 Options[RAYDynamicGeometry]={"SpatiallyUniformWarp"->False};
 RAYDynamicGeometry[n_,t_Symbol,lapse_,a_,alpha_List,labels_List:{"k","l"},OptionsPattern[]] := Module[
  {k,l,d,u,g,gi,h,hd,b,da,dd,div,gradv,v,vp,b2,c,cp,f,p,tot,lap,norm,
-  rt,ri,rk,rkl,rs,ei,kin,trace,conn,uniform},
+  rt,ri,rk,rkl,rs,ei,kin,trace,conn,uniform,spatial,quadratic,compactR,compactG},
  If[!(Head[n]===Symbol||IntegerQ[n]&&n>0)||Length[alpha]!=3||
     TrueQ[lapse==0]||!MatchQ[labels,{_String,_String}]||
     Length[Union[labels,{"p","q","r","s"}]]!=6,
@@ -38,6 +38,11 @@ RAYDynamicGeometry[n_,t_Symbol,lapse_,a_,alpha_List,labels_List:{"k","l"},Option
     (hd[k,l]+(tot-p)h[k,l]-2 h[k,"p"] gi["p","q"] h["q",l])/f;
  trace=RAYIntrinsicScalar["Internal"]-4(lap+norm)+(vp+(tot-p)gi["r","s"] h["r","s"])/f;
  rs=-rt/f+Total[ri/ei]+trace;
+ (* Gauss constraint in coordinate time. Distinct dummy pairs in the two traces. *)
+ spatial=RAYIntrinsicScalar["Internal"]-6 lap-12 norm;
+ quadratic=tot (Total[c]+gi["r","s"] h["r","s"]);
+ compactG=(f spatial+quadratic-c.c-b2)/2;
+ compactR=RAYIntrinsicScalar["Internal"]-8 lap-20 norm+(2 (Total[cp]+vp-p tot)+quadratic+c.c+b2)/f;
  kin=<|"K"->h[k,l],"Trace"->v,"TraceDerivative"->vp,"TraceSquare"->b2,
     "TraceFree"->h[k,l]-v g[k,l]/n,
     "InverseDerivative"->-2 gi[k,"p"] h["p","q"] gi["q",l]|>;
@@ -46,10 +51,12 @@ RAYDynamicGeometry[n_,t_Symbol,lapse_,a_,alpha_List,labels_List:{"k","l"},Option
     "k_ii"->-ei gi[k,"p"] da["p"],"k_tl"->b[k,l],
     "p_kl"->RAYTensor["Γ̃",{u["p"],d[k],d[l]}]|>;
  <|"Dimension"->4+n,"Time"->t,"LogWarp"->a,"Indices"->labels,
+   "ChartFields"->Join[{If[Head[a]===Log,First[a],None],If[Head[lapse]===Power&&First[lapse]===E,2 Last[lapse],None]},alpha],
    "MetricTT"->-f,"MetricII"->ei,"MetricKL"->g[k,l],
    "Connection"->conn,"Deformation"->kin,
    "RicciTT"->rt,"RicciII"->ri,"RicciTK"->rk,"RicciKL"->rkl,
    "RicciTI"->0,"RicciIK"->0,"RicciIJOffDiagonal"->0,
+   "CompactEinsteinTT"->compactG,"CompactRicciScalar"->compactR,
    "RicciInternalTrace"->trace,"RicciScalar"->rs,
    "EinsteinTT"->rt+f rs/2,"EinsteinII"->ri-ei rs/2,
    "EinsteinKL"->rkl-g[k,l] rs/2,"EinsteinTK"->rk,

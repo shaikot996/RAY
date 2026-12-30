@@ -1,0 +1,69 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+
+Notebook[{
+Cell[CellGroupData[{
+Cell["Expansion, shear and focusing", "Title"],
+
+Cell["Follow the comoving congruence in a Bianchi I geometry. The three directional rates are 1, 2 and 0 in the chosen time units.", "Text"]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Load RAY", "Section"],
+
+Cell["Start a fresh kernel. Evaluate each input with Shift+Enter in order. The source file and version appear below.", "Text"],
+
+Cell[BoxData["dir = NotebookDirectory[];\npaths = {FileNameJoin[{dir, \"..\", \"RAY.wl\"}],\n  FileNameJoin[{dir, \"RAY.wl\"}],\n  FileNameJoin[{$UserBaseDirectory, \"Applications\", \"RAY.wl\"}]};\nfound = Select[paths, FileExistsQ];\nsource = If[found === {}, FindFile[\"RAY`\"], First[found]];\nIf[!StringQ[source], Print[\"RAY.wl missing. See QUICKSTART.md.\"]; Abort[]];\nIf[!MemberQ[$Packages, \"RAY`\"], Get[source], Print[\"Using the running kernel. Restart to change files.\"]; source = \"already loaded\"];\nPrint[\"Source: \", source];"], "Input"],
+
+Cell[BoxData["If[RAYVersion =!= \"1.7.0\", Print[\"Examples written for 1.7.0. Check the loaded file before continuing.\"]];\nRAYVersion"], "Input"]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Normalize the velocity", "Section"],
+
+Cell[BoxData["RAYDefineMetric[\"Anisotropic\",{t,x,y,z},DiagonalMatrix[{-1,Exp[2 t],Exp[4 t],1}]];"], "Input"],
+
+Cell[BoxData["RAYDefineCongruence[\"Flow\",{1,0,0,0}];"], "Input"],
+
+Cell[BoxData["RAYUseCongruence[\"Flow\"];"], "Input"],
+
+Cell[BoxData["{RAYCongruences[],RAYCongruence[\"u\"],RAYCongruenceNorm[]}"], "Input"]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Decompose the velocity gradient", "Section"],
+
+Cell["The expansion is 3. Subtracting its mean from each rate gives 0, 1 and -1. Half the squared shear contraction is therefore 1.", "Text"],
+
+Cell[BoxData["RAYCovariantDerivativeU[\"dd\"]"], "Input"],
+
+Cell[BoxData["{RAYExpansion[],RAYAcceleration[\"u\"],RAYAccelerationDivergence[]}"], "Input"],
+
+Cell[BoxData["{RAYShear[\"dd\"],RAYVorticity[\"dd\"],RAYShearScalar[],RAYVorticityScalar[]}"], "Input"],
+
+Cell[BoxData["{RAYNonzeroShear[],RAYNonzeroVorticity[]}"], "Input"]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Check Raychaudhuri", "Section"],
+
+Cell["The contraction R_ab u^a u^b equals -5. The expansion derivative vanishes because the terms -3, -2 and +5 cancel.", "Text"],
+
+Cell[BoxData["RAYRicciAlongU[]"], "Input"],
+
+Cell[BoxData["RAYRaychaudhuriTerms[]"], "Input"],
+
+Cell[BoxData["RAYRaychaudhuriResidual[]"], "Input"],
+
+Cell[BoxData["Simplify[{RAYRaw[RAYExpansion[]]-3,RAYRaw[RAYShearScalar[]]-1,RAYRaw[RAYRaychaudhuriResidual[]]}]"], "Input"],
+
+Cell[BoxData["RAYKinematicChecks[]"], "Input"],
+
+Cell[BoxData["RAYRaychaudhuri[]"], "Input"],
+
+Cell["Evaluate the combined report only if you want all components together.", "Text"],
+
+Cell[BoxData["HoldForm[RAYReport[]]"], "Input"]
+}, Open]]
+}, WindowTitle -> "RAY - Expansion, shear and focusing", StyleDefinitions -> "Default.nb"]

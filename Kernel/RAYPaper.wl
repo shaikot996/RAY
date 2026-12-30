@@ -43,6 +43,17 @@ rayPTensor[name_,idx_]:=Module[{a=First/@idx,sub,base},
  "∂Ȧ",rayRowBox[{rayPD[First[a]],rayPD["t"],"ln","Ω"}],
  "∇̃∇̃A",rayRowBox[{rayPN[First[a]],rayPN[Last[a]],"ln","Ω"}],
  _,ToBoxes[RAYTensor[name,idx],TraditionalForm]]];
+(* Match only the standard chart. Keep other user functions intact. *)
+rayChartRules[m_]:=Module[{tm=m["Time"],args,fn,fields,rules={},target},
+ If[!MemberQ[Keys[m],"ChartFields"],Return[{}]];
+ fields=m["ChartFields"];
+ Do[args=fields[[i]];fn=Head[args];
+  If[Head[fn]===Symbol && SymbolName[fn]=== {"Ω","σ","α1","α2","α3"}[[i]] &&
+     If[i===1,Length[args]===2 && Last[args]=!=tm && First[args]===tm && Head[Last[args]]===Symbol && SymbolName[Last[args]]==="y",
+      Length[args]===1 && First[args]===tm],
+   target={paperOmega,paperSigma,paperOne,paperTwo,paperThree}[[i]][paperT];
+   rules=Join[rules,{args->target,D[args,tm]->D[target,paperT],D[args,{tm,2}]->D[target,{paperT,2}]}]],
+ {i,5}];rules];
 rayPExpr[expr_]:=RAYExpandDynamic[expr]/.{
  RAYTensor[name_,idx_]:>rayPAtom[rayPTensor[name,idx]],
  RAYIntrinsicScalar["Internal"]:>rayPAtom[rayPB["R"]],
@@ -96,7 +107,9 @@ RAYPaper[m_Association,All]:=Block[{$IterationLimit=1000000},Column[Prepend[
 RAYPaper[m_Association,key_String]:=Block[{$IterationLimit=1000000},
  If[!MemberQ[rayPaperKeys,key]||!MemberQ[Keys[m],key]||!MemberQ[Keys[m],"Indices"]||
  !MemberQ[Keys[m],"Time"],Message[RAYPaper::bad];Return[$Failed]];
- rayPSingle[m["Indices"],m["Time"],key,m[key]]];
+ rayPSingle[m["Indices"],m["Time"],key,
+   If[MemberQ[{"EinsteinTT","RicciScalar"},key]&&MemberQ[Keys[m],"Compact"<>key],
+    m["Compact"<>key],m[key]] /. rayChartRules[m]]];
 rayPSingle[labels_,time_,key_,v_]:=Module[{lines,eq,tm},
  tm=If[time===paperT,"t",ToString[time,InputForm]];
  eq[x_,i_]:=Module[{rhs,lhs},rhs=rayPBox[rayPExpr[x]];lhs=rayPLHS[labels,tm,key,i];
