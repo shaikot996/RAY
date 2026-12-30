@@ -1,44 +1,122 @@
 (* Content-type: application/vnd.wolfram.mathematica *)
-(* Wolfram Notebook File *)
+
+(*** Wolfram Notebook File ***)
+
 Notebook[{
-Cell["Warped Bianchi I with an evolving internal metric", "Title"],
-Cell["RAY 1.6   /   Worked example in raw coordinate time", "Subtitle"],
-Cell["Start a fresh kernel and evaluate the input cells in order with Shift+Enter. Each display is generated from the package. This example keeps n symbolic, uses mostly-plus signature and assumes zero shift. All identities are local and off shell.", "Text"],
-Cell["1. Load RAY", "Section"],
-Cell["In a source checkout, open this file from Examples. For a standalone download, put RAY.wl or RAY-v1.6.0.wl beside this notebook. The loader also checks an existing installation.", "Text"],
-Cell[BoxData[RowBox[{RowBox[{"(*"," Prefer a local package. No download or installation is performed. ","*)"}],"\n",RowBox[{"dir","=",RowBox[{"NotebookDirectory","[","]"}],";"}],"\n",RowBox[{"paths","=",RowBox[{"{",RowBox[{"FileNameJoin","[",RowBox[{"{","dir",",","\"RAY.wl\"","}"}],"]"}],",",RowBox[{"FileNameJoin","[",RowBox[{"{","dir",",","\"RAY-v1.6.0.wl\"","}"}],"]"}],",",RowBox[{"FileNameJoin","[",RowBox[{"{",RowBox[{"DirectoryName","[","dir","]"}],",","\"RAY.wl\"","}"}],"]"}],"}"}],";"}],"\n",RowBox[{"found","=",RowBox[{"Select","[","paths",",","FileExistsQ","]"}],";"}],"\n",RowBox[{RowBox[{"If","[",RowBox[{"Length","[","found","]"}],">","0",",",RowBox[{"Get","[",RowBox[{"First","[","found","]"}],"]"}],",",RowBox[{"Needs","[","\"RAY`\"","]"}],"]"}],";"}]}]], "Input"],
-Cell[BoxData[RowBox[{RowBox[{"(*"," The version must include the paper display API. ","*)"}],"\n",RowBox[{"RAYVersion"}]}]], "Input"],
-Cell[BoxData[RowBox[{RowBox[{"(*"," Read the index ranges and derivative conventions. ","*)"}],"\n",RowBox[{RowBox[{"RAYNotation","[","]"}]}]}]], "Input"],
-Cell["2. Enter the raw metric", "Section"],
-Cell["ds² = Ω²(t,y) [−exp(σ(t)) dt² + Σᵢ exp(αᵢ(t)) (dxⁱ)²] + g̃ₖₗ(t,y) dyᵏ dyˡ", "DisplayFormula"],
-Cell["The input lapse L is the square root of exp(σ). The log warp is A = ln Ω with Ω positive. The three αᵢ are exponents of metric components. The symbol y represents all internal coordinates. RAY keeps the positive-definite internal metric and its derivatives as abstract tensors.", "Text"],
-Cell[BoxData[RowBox[{RowBox[{"(*"," Clear only the symbols used in this example. ","*)"}],"\n",RowBox[{RowBox[{"Clear","[","n",",","t",",","y",",","σ",",","Ω",",","α1",",","α2",",","α3",",","m",",","lapse",",","warp",",","exponents","]"}],";"}],"\n",RowBox[{"lapse","=",RowBox[{"Exp","[",RowBox[{"σ","[","t","]"}],"/","2","]"}],";"}],"\n",RowBox[{"warp","=",RowBox[{"Log","[",RowBox[{"Ω","[","t",",","y","]"}],"]"}],";"}],"\n",RowBox[{"exponents","=",RowBox[{"{",RowBox[{"α1","[","t","]"}],",",RowBox[{"α2","[","t","]"}],",",RowBox[{"α3","[","t","]"}],"}"}],";"}],"\n",RowBox[{"m","=",RowBox[{"RAYDynamicGeometry","[","n",",","t",",","lapse",",","warp",",","exponents",",",RowBox[{"{","\"k\"",",","\"l\"","}"}],"]"}],";"}]}]], "Input"],
-Cell[BoxData[RowBox[{RowBox[{"(*"," Verify D = 4 + n and inspect all three metric blocks. ","*)"}],"\n",RowBox[{RowBox[{"{",RowBox[{"m","[","\"Dimension\"","]"}],",",RowBox[{"m","[","\"MetricTT\"","]"}],",",RowBox[{"m","[","\"MetricII\"","]"}],",",RowBox[{"m","[","\"MetricKL\"","]"}],"}"}]}]}]], "Input"],
-Cell[BoxData[RowBox[{RowBox[{"(*"," Check the lapse power with sigma = t and Omega = exp(t y). Expect zero. ","*)"}],"\n",RowBox[{"probe","=",RowBox[{"RAYDynamicGeometry","[","n",",","t",",",RowBox[{"Exp","[","t","/","2","]"}],",","t","*","y",",","exponents","]"}],";"}],"\n",RowBox[{RowBox[{"Simplify","[",RowBox[{"probe","[","\"MetricTT\"","]"}],"+",RowBox[{"Exp","[","t","+","2","*","t","*","y","]"}],"]"}]}]}]], "Input"],
-Cell["3. Read the connection and the metric velocity", "Section"],
-Cell["Kₖₗ = (∂ₜ g̃ₖₗ)/2 has no lapse factor. The inverse metric evolves too. Differentiating its contraction with K produces a term −2 tr(K²) in the derivative of the trace.", "Text"],
-Cell[BoxData[RowBox[{RowBox[{"(*"," The upper index precedes the underscore. The ii outputs contain three entries. ","*)"}],"\n",RowBox[{RowBox[{"{",RowBox[{RowBox[{"m","[","\"Connection\"","]"}],"[","\"t_tt\"","]"}],",",RowBox[{RowBox[{"m","[","\"Connection\"","]"}],"[","\"t_ii\"","]"}],",",RowBox[{RowBox[{"m","[","\"Connection\"","]"}],"[","\"k_tl\"","]"}],"}"}]}]}]], "Input"],
-Cell[BoxData[RowBox[{RowBox[{"(*"," Compare the inverse derivative with the derivative of the trace. ","*)"}],"\n",RowBox[{RowBox[{"RAYExpandDynamic","[",RowBox[{"{",RowBox[{RowBox[{"m","[","\"Deformation\"","]"}],"[","\"InverseDerivative\"","]"}],",",RowBox[{RowBox[{"m","[","\"Deformation\"","]"}],"[","\"TraceDerivative\"","]"}],"}"}],"]"}]}]}]], "Input"],
-Cell[BoxData[RowBox[{RowBox[{"(*"," A zero residual tests the sign of the lapse derivative. ","*)"}],"\n",RowBox[{RowBox[{"Simplify","[",RowBox[{RowBox[{"probe","[","\"Connection\"","]"}],"[","\"t_tt\"","]"}],"-","1","/","2","-","y","]"}]}]}]], "Input"],
-Cell["4. Calculate the curvature blocks", "Section"],
-Cell["Use RAYPaper[m,key] for notebook equations and m[key] for algebra. The default RAYPaper[key] typesets the generic raw ansatz with indexed αᵢ and explicit time partials. RAYPaper[m,key] preserves the scalar functions you entered.", "Text"],
-Cell[BoxData[RowBox[{RowBox[{"(*"," List all available metric and curvature blocks. ","*)"}],"\n",RowBox[{RowBox[{"RAYPaperKeys","[","]"}]}]}]], "Input"],
-Cell[BoxData[RowBox[{RowBox[{"(*"," Time-time Ricci component in raw time. ","*)"}],"\n",RowBox[{RowBox[{"RAYPaper","[","m",",","\"RicciTT\"","]"}]}]}]], "Input"],
-Cell[BoxData[RowBox[{RowBox[{"(*"," Three covariant spatial entries. There is no sum on i. ","*)"}],"\n",RowBox[{RowBox[{"RAYPaper","[","m",",","\"RicciII\"","]"}]}]}]], "Input"],
-Cell[BoxData[RowBox[{RowBox[{"(*"," Keep the time-internal component. It can be nonzero. ","*)"}],"\n",RowBox[{RowBox[{"RAYPaper","[","m",",","\"RicciTK\"","]"}]}]}]], "Input"],
-Cell[BoxData[RowBox[{RowBox[{"(*"," Keep the full internal tensor, including its trace-free part. ","*)"}],"\n",RowBox[{RowBox[{"RAYPaper","[","m",",","\"RicciKL\"","]"}]}]}]], "Input"],
-Cell[BoxData[RowBox[{RowBox[{"(*"," Contract the complete higher-dimensional Ricci tensor. ","*)"}],"\n",RowBox[{RowBox[{"RAYPaper","[","m",",","\"RicciScalar\"","]"}]}]}]], "Input"],
-Cell[BoxData[RowBox[{RowBox[{"(*"," Coordinate time-time Einstein component. No field equation is imposed. ","*)"}],"\n",RowBox[{RowBox[{"RAYPaper","[","m",",","\"EinsteinTT\"","]"}]}]}]], "Input"],
-Cell[BoxData[RowBox[{RowBox[{"(*"," Use the manuscript-style default to compare the external exponents. ","*)"}],"\n",RowBox[{RowBox[{"RAYPaper","[","\"MetricII\"","]"}]}]}]], "Input"],
-Cell["To display all 19 blocks at once, evaluate RAYPaper[m] in a separate cell. The full report can take longer than displaying a single component.", "Text"],
-Cell["5. Check two contractions", "Section"],
-Cell["Since gₜₖ = 0, trace reversal leaves the mixed block unchanged. For the temporal block, Gₜₜ = Rₜₜ − gₜₜ R/2. Both structural comparisons should return True.", "Text"],
-Cell[BoxData[RowBox[{RowBox[{"(*"," Use the raw association, never a typeset display, in algebra. ","*)"}],"\n",RowBox[{"mixedCheck","=",RowBox[{"m","[","\"EinsteinTK\"","]"}],"===",RowBox[{"m","[","\"RicciTK\"","]"}],";"}],"\n",RowBox[{"timeCheck","=",RowBox[{"m","[","\"EinsteinTT\"","]"}],"===",RowBox[{"(",RowBox[{"m","[","\"RicciTT\"","]"}],"-",RowBox[{"m","[","\"MetricTT\"","]"}],"*",RowBox[{"m","[","\"RicciScalar\"","]"}],"/","2",")"}],";"}],"\n",RowBox[{RowBox[{"{","mixedCheck",",","timeCheck","}"}]}]}]], "Input"],
-Cell["6. A five-dimensional check with a nonzero mixed component", "Section"],
-Cell["For this check only, take one internal direction, g̃yy = exp(2t), Ω = exp(ty), σ = 0 and αᵢ = 0. Work in dimensionless coordinates. The internal connection and the spatial covariant derivative of K vanish. The mixed formula reduces to 3(∂ᵧ ln Ω − ∂ₜ∂ᵧ ln Ω) = 3(t − 1).", "Text"],
-Cell[BoxData[RowBox[{RowBox[{"(*"," Internal gradients are formal in the abstract API. Supply their actual components for this one-dimensional specialization. ","*)"}],"\n",RowBox[{"toy","=",RowBox[{"RAYDynamicGeometry","[","1",",","t",",","1",",","t","*","y",",",RowBox[{"{","0",",","0",",","0","}"}],"]"}],";"}],"\n",RowBox[{"rules","=",RowBox[{"{",RowBox[{"RAYTensor","[","\"InternalMetric\"",",",RowBox[{"{",RowBox[{"RAYUp","[","p_","]"}],",",RowBox[{"RAYUp","[","q_","]"}],"}"}],"]"}],"->",RowBox[{"Exp","[","-","2","*","t","]"}],",",RowBox[{"RAYTensor","[","\"K\"",",","idx_","]"}],"->",RowBox[{"Exp","[","2","*","t","]"}],",",RowBox[{"RAYTensor","[","\"∇̃K\"",",","idx_","]"}],"->","0",",",RowBox[{"RAYTensor","[","\"∂A\"",",","idx_","]"}],"->",RowBox[{"D","[","t","*","y",",","y","]"}],",",RowBox[{"RAYTensor","[","\"∂Ȧ\"",",","idx_","]"}],"->",RowBox[{"D","[","t","*","y",",","t",",","y","]"}],"}"}],";"}],"\n",RowBox[{"mixed5","=",RowBox[{"Simplify","[",RowBox[{"toy","[","\"RicciTK\"","]"}],"/.","rules","]"}],";"}],"\n",RowBox[{RowBox[{"{","mixed5",",",RowBox[{"Simplify","[","mixed5","-","3","*",RowBox[{"(","t","-","1",")"}],"]"}],"}"}]}]}]], "Input"],
-Cell["Only the inverse internal metric occurs in the mixed expression above. The substitution rules are local to this component. Do not reuse them on the lower metric or on a higher-dimensional model.", "Text"],
-Cell[BoxData[RowBox[{RowBox[{"(*"," Compute the same component directly from the five-dimensional metric. ","*)"}],"\n",RowBox[{"coords","=",RowBox[{"{","t",",","x1",",","x2",",","x3",",","y","}"}],";"}],"\n",RowBox[{"metric5","=",RowBox[{"DiagonalMatrix","[",RowBox[{"{","-",RowBox[{"Exp","[","2","*","t","*","y","]"}],",",RowBox[{"Exp","[","2","*","t","*","y","]"}],",",RowBox[{"Exp","[","2","*","t","*","y","]"}],",",RowBox[{"Exp","[","2","*","t","*","y","]"}],",",RowBox[{"Exp","[","2","*","t","]"}],"}"}],"]"}],";"}],"\n",RowBox[{"inverse5","=",RowBox[{"Inverse","[","metric5","]"}],";"}],"\n",RowBox[{RowBox[{"Clear","[","gamma5","]"}],";"}],"\n",RowBox[{RowBox[{"gamma5","[","i_",",","j_",",","k_","]"}],":=",RowBox[{"gamma5","[","i",",","j",",","k","]"}],"=",RowBox[{"Simplify","[",RowBox[{"Total","[",RowBox[{"Table","[",RowBox[{"Part","[","inverse5",",","i",",","s","]"}],"*",RowBox[{"(",RowBox[{"D","[",RowBox[{"Part","[","metric5",",","s",",","k","]"}],",",RowBox[{"Part","[","coords",",","j","]"}],"]"}],"+",RowBox[{"D","[",RowBox[{"Part","[","metric5",",","s",",","j","]"}],",",RowBox[{"Part","[","coords",",","k","]"}],"]"}],"-",RowBox[{"D","[",RowBox[{"Part","[","metric5",",","j",",","k","]"}],",",RowBox[{"Part","[","coords",",","s","]"}],"]"}],")"}],",",RowBox[{"{","s",",","1",",","5","}"}],"]"}],"]"}],"/","2","]"}],";"}]}]], "Input"],
-Cell[BoxData[RowBox[{RowBox[{"(*"," Index 1 is t and index 5 is y. The second entry must be zero. ","*)"}],"\n",RowBox[{"direct5","=",RowBox[{"Simplify","[",RowBox[{"Total","[",RowBox[{"Table","[",RowBox[{"D","[",RowBox[{"gamma5","[","i",",","1",",","5","]"}],",",RowBox[{"Part","[","coords",",","i","]"}],"]"}],"-",RowBox[{"D","[",RowBox[{"gamma5","[","i",",","1",",","i","]"}],",","y","]"}],"+",RowBox[{"Total","[",RowBox[{"Table","[",RowBox[{"gamma5","[","i",",","i",",","j","]"}],"*",RowBox[{"gamma5","[","j",",","1",",","5","]"}],"-",RowBox[{"gamma5","[","i",",","5",",","j","]"}],"*",RowBox[{"gamma5","[","j",",","1",",","i","]"}],",",RowBox[{"{","j",",","1",",","5","}"}],"]"}],"]"}],",",RowBox[{"{","i",",","1",",","5","}"}],"]"}],"]"}],"]"}],";"}],"\n",RowBox[{RowBox[{"{","direct5",",",RowBox[{"Simplify","[","direct5","-","mixed5","]"}],"}"}]}]}]], "Input"],
-Cell["The comparison checks the mixed curvature sign independently. No matter stress, Einstein-frame conversion, weighted average or cosmological bound is assumed.", "Text"]
-}, WindowTitle->"RAY | Raw metric worked example", WindowSize->{1100,850}, StyleDefinitions->"Default.nb"]
+Cell[CellGroupData[{
+Cell["Warped Bianchi I geometry", "Title"],
+
+Cell["A worked example in RAY 1.6", "Subtitle"],
+
+Cell["Open this notebook in Mathematica. Start a fresh kernel and evaluate the cells in order with Shift+Enter. Keep RAY.wl beside the notebook, or use the copy in the repository root.", "Text"]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Load RAY", "Section"],
+
+Cell[BoxData["dir = NotebookDirectory[];\nfiles = {\"RAY.wl\", \"RAY-v1.6.0.wl\", \"../RAY.wl\"};\npaths = FileNameJoin[{dir, #}] & /@ files;\nlocal = Select[paths, FileExistsQ];\nIf[local === {}, Needs[\"RAY`\"], Get[First[local]]];"], "Input"],
+
+Cell[BoxData["RAYVersion"], "Input"],
+
+Cell[BoxData["RAYNotation[]"], "Input"]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["The metric in raw time", "Section"],
+
+Cell["The external lapse is exp(\:03c3/2). The positive warp \:03a9 multiplies the entire external line element through \:03a9\:00b2. The internal metric may change in both volume and shape.", "Text"],
+
+Cell[BoxData[
+ RowBox[{SuperscriptBox[SubscriptBox["ds","D"],"2"],"=",
+ SuperscriptBox["\:03a9","2"]," ",
+ RowBox[{"(",RowBox[{RowBox[{"-",SuperscriptBox["e","\:03c3"]," ",SuperscriptBox["dt","2"]}],"+",
+ RowBox[{OverscriptBox[UnderscriptBox["\:2211",RowBox[{"i","=","1"}]],"3"]," ",
+ SuperscriptBox["e",SubscriptBox["\:03b1","i"]]," ",SuperscriptBox[RowBox[{"(",SuperscriptBox["dx","i"],")"}],"2"]}]}],")"}],
+ "+",SubscriptBox[OverscriptBox["g","~"],"kl"]," ",SuperscriptBox["dy","k"]," ",SuperscriptBox["dy","l"]}]], "DisplayFormula"],
+
+Cell[BoxData["Clear[n, t, y, \:03c3, \:03a9, \:03b11, \:03b12, \:03b13, m];\nlapse = Exp[\:03c3[t]/2];\nwarp = Log[\:03a9[t, y]];    (* RAY takes the log warp. *)\nalpha = {\:03b11[t], \:03b12[t], \:03b13[t]};"], "Input"],
+
+Cell["Here y denotes all internal coordinates. Leave n symbolic. RAY supplies the internal metric as an abstract tensor.", "Text"],
+
+Cell[BoxData["m = RAYDynamicGeometry[n, t, lapse, warp, alpha];"], "Input"],
+
+Cell[BoxData["{m[\"Dimension\"], m[\"MetricTT\"], m[\"MetricII\"], m[\"MetricKL\"]}"], "Input"],
+
+Cell[BoxData["RAYPaper[\"MetricII\"]"], "Input"]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Connection and internal deformation", "Section"],
+
+Cell["The first index in a connection key is the upper index. The three ii entries are separate directions.", "Text"],
+
+Cell[BoxData["conn = m[\"Connection\"];\n{conn[\"t_tt\"], conn[\"t_ii\"], conn[\"k_tl\"]}"], "Input"],
+
+Cell["K with both indices lowered is half the raw time derivative of the internal metric. When differentiating its trace, the inverse metric also contributes.", "Text"],
+
+Cell[BoxData["def = m[\"Deformation\"];\nRAYExpandDynamic[def[\"InverseDerivative\"]]"], "Input"],
+
+Cell[BoxData["RAYExpandDynamic[def[\"TraceDerivative\"]]"], "Input"],
+
+Cell["As a lapse check, set \:03c3 = t and \:03a9 = exp(t y) in a separate model. Both residuals should vanish.", "Text"],
+
+Cell[BoxData["probe = RAYDynamicGeometry[n, t, Exp[t/2], t*y, alpha];\nSimplify[probe[\"MetricTT\"] + Exp[t + 2*t*y]]"], "Input"],
+
+Cell[BoxData["Simplify[probe[\"Connection\"][\"t_tt\"] - 1/2 - y]"], "Input"]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Ricci and Einstein tensors", "Section"],
+
+Cell["Evaluate the components you need. For the entire report, evaluate RAYPaper[m] in a new input cell.", "Text"],
+
+Cell[BoxData["RAYPaperKeys[]"], "Input"],
+
+Cell[BoxData["RAYPaper[m, \"RicciTT\"]"], "Input"],
+
+Cell[BoxData["RAYPaper[m, \"RicciII\"]"], "Input"],
+
+Cell["A block-diagonal metric can have a nonzero time-internal Ricci component.", "Text"],
+
+Cell[BoxData["RAYPaper[m, \"RicciTK\"]"], "Input"],
+
+Cell[BoxData["RAYPaper[m, \"RicciKL\"]"], "Input"],
+
+Cell[BoxData["RAYPaper[m, \"RicciScalar\"]"], "Input"],
+
+Cell[BoxData["RAYPaper[m, \"EinsteinTT\"]"], "Input"],
+
+Cell["Use the raw expressions for algebra. Since the mixed metric component vanishes, the mixed Einstein and Ricci tensors agree. Both checks should return True.", "Text"],
+
+Cell[BoxData["m[\"EinsteinTK\"] === m[\"RicciTK\"]"], "Input"],
+
+Cell[BoxData["m[\"EinsteinTT\"] === (m[\"RicciTT\"] - m[\"MetricTT\"]*m[\"RicciScalar\"]/2)"], "Input"]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["A direct five-dimensional check", "Section"],
+
+Cell["Set n = 1, \:03c3 = 0 and all three \:03b1\:1d62 = 0. Choose \:03a9 = exp(t y) and internal metric exp(2t). The internal spatial derivative of K vanishes. The expected mixed component is 3(t \:2212 1).", "Text"],
+
+Cell[BoxData["toy = RAYDynamicGeometry[1, t, 1, t*y, {0, 0, 0}];"], "Input"],
+
+Cell[BoxData["(* These replacements apply only to the mixed component. *)\nrules = {\n  RAYTensor[\"InternalMetric\", {RAYUp[p_], RAYUp[q_]}] -> Exp[-2*t],\n  RAYTensor[\"K\", idx_] -> Exp[2*t],\n  RAYTensor[\"\:2207\:0303K\", idx_] -> 0,\n  RAYTensor[\"\:2202A\", idx_] -> D[t*y, y],\n  RAYTensor[\"\:2202A\:0307\", idx_] -> D[t*y, t, y]\n};"], "Input"],
+
+Cell[BoxData["mixed = Simplify[toy[\"RicciTK\"] /. rules];\n{mixed, Simplify[mixed - 3*(t - 1)]}"], "Input"],
+
+Cell["Now compute the same component directly from the metric. In Mathematica the time coordinate has position 1 and the internal coordinate has position 5.", "Text"],
+
+Cell[BoxData["Clear[x1, x2, x3, gamma, dg];\ncoords = {t, x1, x2, x3, y};\nw = Exp[2*t*y];\ng = DiagonalMatrix[{-w, w, w, w, Exp[2*t]}];\ngi = Inverse[g];"], "Input"],
+
+Cell[BoxData["(* dg[i,j,k] differentiates g(i,j) along coordinate k. *)\ndg[i_, j_, k_] := D[g[[i, j]], coords[[k]]]"], "Input"],
+
+Cell[BoxData["gamma[i_, j_, k_] := gamma[i, j, k] = Simplify[\n  Total[Table[\n    gi[[i, s]]*(dg[s, k, j] + dg[s, j, k] - dg[j, k, s]),\n    {s, 1, 5}\n  ]]/2\n]"], "Input"],
+
+Cell[BoxData["direct = Simplify[Total[Table[\n  D[gamma[i, 1, 5], coords[[i]]] - D[gamma[i, 1, i], y] +\n  Total[Table[\n    gamma[i, i, j]*gamma[j, 1, 5] - gamma[i, 5, j]*gamma[j, 1, i],\n    {j, 1, 5}\n  ]],\n  {i, 1, 5}\n]]];"], "Input"],
+
+Cell[BoxData["(* Expected difference: 0 *)\n{direct, Simplify[direct - mixed]}"], "Input"]
+}, Open]]
+},
+WindowTitle -> "RAY - Warped Bianchi I",
+StyleDefinitions -> "Default.nb"
+]
