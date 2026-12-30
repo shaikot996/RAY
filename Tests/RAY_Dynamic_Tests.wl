@@ -12,7 +12,7 @@ checks={
  (uniform["Connection"]["t_ii"]/.t->0)==={1/4,1/4,1/4},
  FreeQ[RAYExpandDynamic[m["RicciKL"]],RAYTensor["K"|"K̇",_]],
  FreeQ[RAYExpandDynamic[m["RicciTK"]],RAYTensor["∇̃K",_]],
- RAYVersion==="1.7.0",Length[DownValues[RAYDoubleWarpedGeometry]]>0,
+ RAYVersion==="1.7.1",Length[DownValues[RAYDoubleWarpedGeometry]]>0,
  m["Dimension"]===4+n,Length[m["RicciII"]]===3,
  m["RicciTI"]===0,m["RicciIK"]===0,m["RicciIJOffDiagonal"]===0,
  m["EinsteinTI"]===0,m["EinsteinIK"]===0,m["EinsteinIJOffDiagonal"]===0,

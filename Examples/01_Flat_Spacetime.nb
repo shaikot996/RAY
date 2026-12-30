@@ -16,7 +16,7 @@ Cell["Start a fresh kernel. Evaluate each input with Shift+Enter in order. The s
 
 Cell[BoxData["dir = NotebookDirectory[];\npaths = {FileNameJoin[{dir, \"..\", \"RAY.wl\"}],\n  FileNameJoin[{dir, \"RAY.wl\"}],\n  FileNameJoin[{$UserBaseDirectory, \"Applications\", \"RAY.wl\"}]};\nfound = Select[paths, FileExistsQ];\nsource = If[found === {}, FindFile[\"RAY`\"], First[found]];\nIf[!StringQ[source], Print[\"RAY.wl missing. See QUICKSTART.md.\"]; Abort[]];\nIf[!MemberQ[$Packages, \"RAY`\"], Get[source], Print[\"Using the running kernel. Restart to change files.\"]; source = \"already loaded\"];\nPrint[\"Source: \", source];"], "Input"],
 
-Cell[BoxData["If[RAYVersion =!= \"1.7.0\", Print[\"Examples written for 1.7.0. Check the loaded file before continuing.\"]];\nRAYVersion"], "Input"]
+Cell[BoxData["If[RAYVersion =!= \"1.7.1\", Print[\"Examples written for 1.7.1. Check the loaded file before continuing.\"]];\nRAYVersion"], "Input"]
 }, Open]],
 
 Cell[CellGroupData[{
@@ -71,6 +71,10 @@ Cell[BoxData["RAYConventions[]"], "Input"],
 Cell[BoxData["RAYHelp[\"Ricci\"]"], "Input"],
 
 Cell["These examples are held so that evaluating this notebook cannot fetch or install software. To check online, run RAYCheckUpdate[] separately. To install, run just one updater. Restart the kernel afterwards. The legacy alias performs the same installation.", "Text"],
+
+Cell["To opt into verified automatic updates, evaluate the inner call once from the standalone package. Future fresh kernels will check GitHub on first load.", "Text"],
+
+Cell[BoxData["HoldForm[RAYEnableAutoUpdate[]]"], "Input"],
 
 Cell[BoxData["HoldForm[RAYCheckUpdate[]]"], "Input"],
 

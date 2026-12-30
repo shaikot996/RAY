@@ -16,7 +16,7 @@ Cell["Load RAY", "Section"],
 
 Cell[BoxData["dir = NotebookDirectory[];\npaths = {FileNameJoin[{dir, \"..\", \"RAY.wl\"}],\n  FileNameJoin[{dir, \"RAY.wl\"}],\n  FileNameJoin[{$UserBaseDirectory, \"Applications\", \"RAY.wl\"}]};\nfound = Select[paths, FileExistsQ];\nsource = If[found === {}, FindFile[\"RAY`\"], First[found]];\nIf[!StringQ[source], Print[\"RAY.wl missing. See QUICKSTART.md.\"]; Abort[]];\nIf[!MemberQ[$Packages, \"RAY`\"], Get[source], Print[\"Using the running kernel. Restart to change files.\"]; source = \"already loaded\"];\nPrint[\"Source: \", source];"], "Input"],
 
-Cell[BoxData["If[RAYVersion =!= \"1.7.0\", Print[\"Examples written for 1.7.0. Check the loaded file before continuing.\"]];\nRAYVersion"], "Input"],
+Cell[BoxData["If[RAYVersion =!= \"1.7.1\", Print[\"Examples written for 1.7.1. Check the loaded file before continuing.\"]];\nRAYVersion"], "Input"],
 
 Cell[BoxData["RAYNotation[]"], "Input"]
 }, Open]],

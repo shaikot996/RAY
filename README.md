@@ -10,8 +10,24 @@ Get[FileNameJoin[{$HomeDirectory,"Downloads","RAY.wl"}]];
 RAYVersion
 ~~~
 
-Expected version **1.7.0**. This file runs on its own.
+Expected version **1.7.1**. This file runs on its own.
 [Permanent installation and updates](QUICKSTART.md) · [Release assets](https://github.com/shaikot996/RAY/releases)
+
+## Automatic updates with Needs
+
+To opt in, load the **standalone** RAY.wl version 1.7.1 or newer and evaluate this once in a separate cell.
+
+~~~mathematica
+RAYEnableAutoUpdate[]
+~~~
+
+Restart the kernel. In each fresh kernel run
+
+~~~mathematica
+Needs["RAY`"]
+~~~
+
+The first load checks the latest GitHub release and runs newer package code automatically after checking the release SHA256 manifest and version. Enable this only if you trust the repository and its release process. Repeated Needs calls in a running kernel reuse the loaded package. Offline or failed checks use the local copy. For a reproducible session, set `$RAYOffline=True` before the first load.
 
 ## Worked notebooks
 
@@ -32,7 +48,7 @@ Extract the archive. Open a notebook in Examples with Mathematica, start a fresh
 | 9 | [Two warps with unrestricted dependence](Examples/09_Doubly_Twisted.nb) | Curved 2+2 component verification |
 | 10 | [Warped Bianchi I geometry](Examples/RAY_Raw_Metric_Worked_Example.nb) | Raw 4+n geometry and a direct 5D mixed Ricci check |
 
-The notebooks cover all 124 documented public symbols, including inert tensor heads and aliases. Held inputs keep network requests, dialogs and large optional reports out of Evaluate Notebook. The numerical example requires Mathematica.
+The notebooks cover all 125 documented public symbols, including inert tensor heads and aliases. Held inputs keep network requests, dialogs and large optional reports out of Evaluate Notebook. The numerical example requires Mathematica.
 
 ## Notebook equations
 
@@ -66,7 +82,7 @@ RAYExpandDynamic[m["RicciKL"]]
 
 Use raw coordinate time, log warp A, lapse ell and spatial metric exponents a1, a2, a3.
 The internal metric can evolve in both volume and shape.
-[Notation, assumptions and tests](DYNAMIC.md) · [Example](Examples/RAY_Dynamic.wl) · [Release notes](RELEASE_NOTES_v1.7.0.md)
+[Notation, assumptions and tests](DYNAMIC.md) · [Example](Examples/RAY_Dynamic.wl) · [Release notes](RELEASE_NOTES_v1.7.1.md)
 
 **RAY** is a Wolfram Language toolkit for explicit-component tensor geometry, general relativity, Raychaudhuri kinematics and dimension-independent curvature of time-warped product geometries.
 
@@ -903,7 +919,7 @@ RAY is released under the **MIT License**. See [`LICENSE`](LICENSE).
 
 ## Project status
 
-**Version:** 1.7.0
+**Version:** 1.7.1
 **Status:** under active development  
 **Language:** Wolfram Language  
 **Primary focus:** explicit-component tensor geometry, general relativity, and Raychaudhuri kinematics

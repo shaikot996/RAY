@@ -30,9 +30,42 @@ Needs["RAY`"];
 RAYVersion
 ~~~
 
-## Updating an installed copy
+## Automatic updates with Needs
 
-Loading RAY does not access GitHub. From 1.7.0, run `RAYCheckUpdate[]` to compare with the latest release. From 1.6.0 or later, install the latest published release with
+To opt in, load the **standalone** RAY.wl version 1.7.1 or newer and evaluate this once in a separate cell.
+
+~~~mathematica
+RAYEnableAutoUpdate[]
+~~~
+
+Restart the kernel. In each fresh kernel run
+
+~~~mathematica
+Needs["RAY`"]
+~~~
+
+The first load checks the latest GitHub release and runs newer package code automatically after checking the release SHA256 manifest and version. Enable this only if you trust the repository and its release process. Repeated Needs calls in a running kernel reuse the loaded package. Offline or failed checks use the local copy. For a reproducible session, set `$RAYOffline=True` before the first load.
+
+### Upgrading from 1.6 or 1.7.0
+
+Run `RAYUpdate[]` once, restart the kernel, then evaluate these lines in **separate cells**.
+
+~~~mathematica
+Get[FileNameJoin[{$UserBaseDirectory,"Applications","RAY.wl"}]]
+RAYEnableAutoUpdate[]
+~~~
+
+Restart once more. Use `FindFile["RAY`"]` if an old installation shadows the loader. It should resolve to RAY.wl in the user Applications directory. Directly loading a checkout bypasses the installed loader.
+
+### Files and recovery
+
+The installer preserves the old standalone as RAY.wl.before-auto. The small loader occupies Applications/RAY.wl and loads RAY-current.wl in that directory. Each upgrade stages a tag-specific download, checks its manifest, preserves RAY-current.wl.previous and renames the staged file into place. The checksum detects mismatched bytes. It comes from the same release as the code. A failure inside the newly loaded package may require restarting and restoring the previous file manually. After an interrupted install, remove RAY-current.wl.lock only when no updates are running.
+
+For permanent manual mode, copy RAY-current.wl over Applications/RAY.wl and restart. Preserve or move the separate cache before enabling again. Keep a pinned checkout for reproducing published work.
+
+## Manual updates
+
+Without the optional loader, loading RAY does not access GitHub. From 1.7.0, run `RAYCheckUpdate[]` to compare with the latest release. From 1.6.0 or later, install the latest published release with
 
 ~~~mathematica
 RAYUpdate[]

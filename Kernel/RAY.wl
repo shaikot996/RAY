@@ -262,6 +262,7 @@ RAYFrameConnectionTerm::usage = "RAYFrameConnectionTerm[frame,index1,index2,phi]
 RAYFrameBox::usage = "RAYFrameBox[frame,phi] denotes the Laplace-Beltrami operator of the frame.";
 RAYFramePartialBox::usage = "RAYFramePartialBox[frame,phi] displays the Laplace-Beltrami operator as a partial-plus-connection contraction.";
 RAYFrameNorm::usage = "RAYFrameNorm[frame,phi] denotes g^ij partial_i phi partial_j phi on the frame.";
+RAYEnableAutoUpdate::usage="RAYEnableAutoUpdate[] installs a verified-release loader for future Needs calls in fresh kernels.";
 RAYCheckUpdate::usage="RAYCheckUpdate[] compares the loaded version with the latest GitHub release without installing it.";
 RAYUpdate::usage = "RAYUpdate[] installs the latest self-contained RAY.wl with SHA256 verification."; 
 RAYUpdateStandalone::usage = "RAYUpdateStandalone[] is a compatibility alias for RAYUpdate[].";
@@ -274,7 +275,7 @@ RAYPaper::usage="RAYPaper[] typesets raw metric equations. RAYPaper[key] or RAYP
 RAYPaperKeys::usage="RAYPaperKeys[] lists supported metric and curvature keys.";
 Begin["`Private`"];
 
-$RAYVersion = "1.7.0";
+$RAYVersion = "1.7.1";
 RAYVersion := $RAYVersion;
 
 $rayMetrics = <||>;

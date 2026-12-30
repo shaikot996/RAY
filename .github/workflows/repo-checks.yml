@@ -15,7 +15,7 @@ jobs:
           test -f Kernel/RAY.wl
           test -f PacletInfo.wl
           test -f README.md
-          test -f RELEASE_NOTES_v1.7.0.md
+          test -f RELEASE_NOTES_v1.7.1.md
           test -f LICENSE
           test -f CITATION.cff
           test -f Tests/RAY_Tests.wl
@@ -60,8 +60,8 @@ jobs:
       - name: Check package context and version
         run: |
           grep -q 'BeginPackage\["RAY`"\]' Kernel/RAY.wl
-          grep -q '\$RAYVersion = "1.7.0"' Kernel/RAY.wl
-          grep -q '"Version" -> "1.7.0"' PacletInfo.wl
+          grep -q '\$RAYVersion = "1.7.1"' Kernel/RAY.wl
+          grep -q '"Version" -> "1.7.1"' PacletInfo.wl
 
       - name: Check source delimiters
         run: |

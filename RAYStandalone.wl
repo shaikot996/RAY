@@ -1,4 +1,4 @@
-(* RAY standalone v1.7.0 — evolving internal geometry. *)
+(* RAY standalone v1.7.1 — evolving internal geometry. *)
 
 (* ::Package:: *)
 
@@ -264,6 +264,7 @@ RAYFrameConnectionTerm::usage = "RAYFrameConnectionTerm[frame,index1,index2,phi]
 RAYFrameBox::usage = "RAYFrameBox[frame,phi] denotes the Laplace-Beltrami operator of the frame.";
 RAYFramePartialBox::usage = "RAYFramePartialBox[frame,phi] displays the Laplace-Beltrami operator as a partial-plus-connection contraction.";
 RAYFrameNorm::usage = "RAYFrameNorm[frame,phi] denotes g^ij partial_i phi partial_j phi on the frame.";
+RAYEnableAutoUpdate::usage="RAYEnableAutoUpdate[] installs a verified-release loader for future Needs calls in fresh kernels.";
 RAYCheckUpdate::usage="RAYCheckUpdate[] compares the loaded version with the latest GitHub release without installing it.";
 RAYUpdate::usage = "RAYUpdate[] installs the latest self-contained RAY.wl with SHA256 verification."; 
 RAYUpdateStandalone::usage = "RAYUpdateStandalone[] is a compatibility alias for RAYUpdate[].";
@@ -276,7 +277,7 @@ RAYPaper::usage="RAYPaper[] typesets raw metric equations. RAYPaper[key] or RAYP
 RAYPaperKeys::usage="RAYPaperKeys[] lists supported metric and curvature keys.";
 Begin["`Private`"];
 
-$RAYVersion = "1.7.0";
+$RAYVersion = "1.7.1";
 RAYVersion := $RAYVersion;
 
 $rayMetrics = <||>;
@@ -3550,7 +3551,7 @@ RAYUpdateStandalone[OptionsPattern[]]:=Module[
   sourceTemp,shaTemp,dl,shaDl,checks,entries,matched,
   expected,actual,txt,result,back="",ok=False},
  If[dest===Automatic,
-   dest=FileNameJoin[{$UserBaseDirectory,"Applications","RAY.wl"}]];
+   dest=rayDefaultUpdateTarget[]];
  If[!StringQ[dest]||StringLength[dest]===0,
   Return[rayFail["RAYUpdate: invalid destination."]]];
  If[!DirectoryQ[DirectoryName[dest]],
@@ -3626,6 +3627,34 @@ RAYCheckUpdate[]:=Module[{data,tag,latest,new},
  If[new===$Failed,Return[rayFail["RAYCheckUpdate: invalid release version."]]];
  <|"Loaded"->$RAYVersion,"Latest"->latest,"UpdateAvailable"->new|>];
 $rayHelpRows=Append[$rayHelpRows,{"RAYCheckUpdate[]","Compare versions without changing files."}];
+
+rayStandalonePath=ExpandFileName[$InputFileName];
+rayInstallPath[]:=FileNameJoin[{$UserBaseDirectory,"Applications","RAY.wl"}];
+rayManagedQ[p_]:=FileExistsQ[p]&&TrueQ[Quiet[Check[
+ StringStartsQ[Import[p,"Text"],"(* RAY auto-loader v1."],False]]];
+rayDefaultUpdateTarget[]:=With[{p=rayInstallPath[]},
+ If[rayManagedQ[p],FileNameJoin[{DirectoryName[p],"RAY-current.wl"}],p]];
+RAYEnableAutoUpdate[]:=Module[{p=rayInstallPath[],dir,src=rayStandalonePath,tmp,cache,txt},
+ dir=DirectoryName[p];cache=FileNameJoin[{dir,"RAY-current.wl"}];
+ If[rayManagedQ[p],Return[p]];
+ txt=Quiet[Check[Import[src,"Text"],$Failed]];
+ If[!StringQ[txt]||!StringStartsQ[txt,"(* RAY standalone v"<>$RAYVersion<>" "],
+  Return[rayFail["Load the standalone RAY.wl file before enabling updates."]]];
+ If[!DirectoryQ[dir],CreateDirectory[dir,CreateIntermediateDirectories->True]];
+ If[FileExistsQ[p]&&!TrueQ[Quiet[StringStartsQ[Import[p,"Text"],"(* RAY standalone v"]]],
+   Return[rayFail["Unrecognized RAY.wl. Existing file preserved."]]];
+ If[FileExistsQ[cache]&&FileHash[cache,"SHA256"]=!=FileHash[src,"SHA256"],
+   Return[rayFail["Existing RAY-current.wl differs. Back it up before setup."]]];
+ tmp=p<>".setup-"<>CreateUUID[];
+ If[!FileExistsQ[cache],CopyFile[src,cache]];
+ If[!FileExistsQ[cache]||FileHash[cache,"SHA256"]=!=FileHash[src,"SHA256"],Return[$Failed]];
+ If[FileExistsQ[p]&&!StringQ[CopyFile[p,p<>".before-auto",OverwriteTarget->True]],Return[$Failed]];
+ Export[tmp,rayAutoLoaderSource,"Text",CharacterEncoding->"UTF-8"];
+ If[!FileExistsQ[tmp]||StringTrim[Import[tmp,"Text"]]=!=StringTrim[rayAutoLoaderSource],Return[$Failed]];
+ If[!StringQ[RenameFile[tmp,p,OverwriteTarget->True]],Return[$Failed]];
+ Print["RAY automatic updates enabled. Restart the kernel and run Needs[\"RAY"<>FromCharacterCode[96]<>"\"]."];p];
+$rayHelpRows=Append[$rayHelpRows,{"RAYEnableAutoUpdate[]","Install automatic updates for the first Needs call of a fresh kernel."}];
+rayAutoLoaderSource="(* RAY auto-loader v1. Loads a verified release before evaluating any RAY definitions. *)\nModule[{root=DirectoryName[$InputFileName],pkg,backup,stage,version,parts,newer,\n  checksum,check,fetch,run,selected,lock,owned=False},\n pkg=FileNameJoin[{root,\"RAY-current.wl\"}];\n backup=pkg<>\".previous\";lock=pkg<>\".lock\";\n parts[s_String]:=If[StringMatchQ[s,RegularExpression[\"[0-9]+[.][0-9]+[.][0-9]+\"]],\n  FromDigits /@ StringSplit[s,\".\"],$Failed];\n newer[a_String,b_String]:=Module[{x=parts[a],y=parts[b]},\n  ListQ[x]&&ListQ[y]&&x=!=y&&OrderedQ[{y,x}]];\n version[path_]:=Module[{txt,hits},\n  If[!FileExistsQ[path]||FileByteCount[path]<20000,Return[$Failed]];\n  txt=Quiet[Import[path,\"Text\"]];\n  If[!StringQ[txt]||!StringStartsQ[txt,\"(* RAY standalone v\"]||\n    !StringContainsQ[txt,\"BeginPackage[\"]||!StringEndsQ[StringTrim[txt],\"EndPackage[];\"],Return[$Failed]];\n  hits=First[StringSplit[StringDrop[txt,StringLength[\"(* RAY standalone v\"]],\" \"]];\n  If[ListQ[parts[hits]]&&StringContainsQ[txt,\"\\n$RAYVersion = \\\"\"<>hits<>\"\\\";\"],hits,$Failed]];\n checksum[txt_String]:=Module[{lines},\n  lines=Select[StringSplit /@ StringSplit[txt,\"\\n\"],Length[#]===2&&Last[#]===\"RAY.wl\"&];\n  If[Length[lines]===1&&StringMatchQ[lines[[1,1]],RegularExpression[\"[a-fA-F0-9]{64}\"]],\n    ToLowerCase[lines[[1,1]]],$Failed]];\n check[]:=Import[\"https://api.github.com/repos/shaikot996/RAY/releases/latest\",\"RawJSON\"];\n fetch[url_,path_]:=URLDownload[url,path];\n run[]:=Module[{data,tag,v,base,sum,hash,local},\n  local=version[pkg];\n  If[!StringQ[local],Return[$Failed]];\n  data=Quiet[Check[TimeConstrained[check[],5,$Failed],$Failed]];\n  If[!AssociationQ[data],Return[$Failed]];\n  tag=data[\"tag_name\"];\n  If[!StringQ[tag]||!StringStartsQ[tag,\"v\"],Return[$Failed]];\n  v=StringDrop[tag,1];\n  If[!ListQ[parts[v]],Return[$Failed]];\n  If[!newer[v,local],Return[pkg]];\n  base=\"https://github.com/shaikot996/RAY/releases/download/\"<>tag<>\"/\";\n  sum=Quiet[Check[TimeConstrained[Import[base<>\"SHA256SUMS.txt\",\"Text\"],6,$Failed],$Failed]];\n  If[!StringQ[sum]||!StringQ[hash=checksum[sum]],Return[$Failed]];\n  stage=pkg<>\".stage-\"<>CreateUUID[];\n  If[Quiet[Check[TimeConstrained[fetch[base<>\"RAY.wl\",stage],20,$Failed],$Failed]]===$Failed||\n    !FileExistsQ[stage]||FileHash[stage,\"SHA256\",\"HexString\"]=!=hash||version[stage]=!=v,Return[$Failed]];\n  If[!StringQ[Quiet[Check[CreateDirectory[lock],$Failed]]],Return[$Failed]];\n  owned=True;\n  If[version[pkg]=!=local,Return[$Failed]];\n  If[!StringQ[CopyFile[pkg,backup,OverwriteTarget->True]]||\n     FileHash[backup,\"SHA256\"]=!=FileHash[pkg,\"SHA256\"],Return[$Failed]];\n  If[!StringQ[RenameFile[stage,pkg,OverwriteTarget->True]],Return[$Failed]];\n  Print[\"RAY updated from \",local,\" to \",v,\".\"];pkg];\n selected=If[TrueQ[Global`$RAYOffline],pkg,Quiet[run[]]];\n If[StringQ[stage]&&FileExistsQ[stage],Quiet[DeleteFile[stage]]];\n If[owned,Quiet[DeleteDirectory[lock]]];\n If[selected=!=pkg,Print[\"RAY update unavailable. Loading the local package.\"]];\n If[!StringQ[version[pkg]],pkg=backup];\n If[StringQ[version[pkg]],Get[pkg],Print[\"No usable local RAY package. Reinstall RAY.wl.\"];$Failed]\n]\n";
 
 
 $rayHelpRows=Join[$rayHelpRows,{

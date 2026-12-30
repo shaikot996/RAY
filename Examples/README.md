@@ -45,6 +45,7 @@ Start with 01. The raw metric worked example is the final notebook. Each link op
 | `RAYEinstein` | [01_Flat_Spacetime](01_Flat_Spacetime.nb) |
 | `RAYEinsteinEquations` | [03_Matter](03_Matter.nb) |
 | `RAYExpandDynamic` | [RAY_Raw_Metric_Worked_Example](RAY_Raw_Metric_Worked_Example.nb) |
+| `RAYEnableAutoUpdate` | [01_Flat_Spacetime](01_Flat_Spacetime.nb) |
 | `RAYExpansion` | [02_Bianchi_I](02_Bianchi_I.nb) |
 | `RAYFrameBox` | [08_Crossed_Warps](08_Crossed_Warps.nb) |
 | `RAYFrameConnectionTerm` | [08_Crossed_Warps](08_Crossed_Warps.nb) |
