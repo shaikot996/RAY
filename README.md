@@ -15,6 +15,10 @@ Expected version **1.6.0**. This file runs on its own.
 
 ## Notebook equations
 
+[Open the worked Mathematica notebook](Examples/RAY_Raw_Metric_Worked_Example.nb) · [Download .nb](https://raw.githubusercontent.com/shaikot996/RAY/main/Examples/RAY_Raw_Metric_Worked_Example.nb)
+
+Evaluate the cells in order. The example builds the raw warped metric, displays its curvature blocks and checks a nonzero mixed component directly from a five-dimensional connection.
+
 ~~~mathematica
 RAYNotation[]
 RAYPaper["MetricTT"]
